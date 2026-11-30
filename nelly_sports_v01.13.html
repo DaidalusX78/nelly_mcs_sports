@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nelly Mc's Marbella - Sports Coverage (v01.12)</title>
+  <title>Nelly Mc's Marbella - Sports Coverage (v01.13)</title>
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
   <link rel="icon" type="image/webp" sizes="32x32" href="assets/images/favicon-32x32.webp">
   <link rel="icon" type="image/webp" sizes="16x16" href="assets/images/favicon-16x16.webp">
@@ -1056,10 +1056,16 @@
     }
 
     /* Print / PDF Export Optimization */
-    .pdf-export-mode .match-row.highlight-team .teams,
-    .pdf-export-mode .match-row.highlight-team .kickoff-time {
-      color: rgb(59, 156, 164);
-      font-weight: 700;
+    .pdf-export-mode .poster-page {
+      width: 820px !important;
+      max-width: 820px !important;
+      min-width: 820px !important;
+      box-sizing: border-box !important;
+    }
+
+    .pdf-export-mode .match-row {
+      flex-direction: row !important;
+      align-items: flex-start !important;
     }
 
     @media print {
@@ -1089,12 +1095,6 @@
       .match-row,
       .custom-note-row {
         border-color: transparent !important;
-      }
-
-      .match-row.highlight-team .teams,
-      .match-row.highlight-team .kickoff-time {
-        color: rgb(59, 156, 164) !important;
-        font-weight: 700 !important;
       }
 
       #posterPagesWrapper {
@@ -1307,7 +1307,7 @@
             </svg>
           </div>
           <h3>Nelly Mc's Sports Planner — How-To Guide</h3>
-          <span class="version-badge" id="helpModalVersionBadge">v01.12</span>
+          <span class="version-badge" id="helpModalVersionBadge">v01.13</span>
         </div>
         <button type="button" class="close-modal-btn" onclick="closeHelpModal()" aria-label="Close guide">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1415,11 +1415,11 @@
 
   <!-- Designer Credit (HTML View Only, Excluded from PDF & Print) -->
   <footer class="designer-credit no-export">
-    Created and Designed by Marc Bailey &middot; <span id="footerVersionLabel">v01.12</span>
+    Created and Designed by Marc Bailey &middot; <span id="footerVersionLabel">v01.13</span>
   </footer>
 
   <script>
-    const APP_VERSION = 'v01.12';
+    const APP_VERSION = 'v01.13';
     // Week start date (Monday) used for dynamic export filenames: dd_mmm_yyyy
     let WEEK_START_DATE = new Date(2026, 10, 23); // 2026-11-23
 
@@ -2665,27 +2665,6 @@
         });
     }
 
-    const UEFA_CLUB_COMPETITIONS = ['champions league', 'europa league', 'conference league'];
-    const ENGLISH_SCOTTISH_CLUBS = [
-      'arsenal', 'aston villa', 'bournemouth', 'afc bournemouth', 'brentford', 'brighton',
-      'burnley', 'chelsea', 'crystal palace', 'everton', 'fulham', 'ipswich', 'leeds',
-      'leicester', 'liverpool', 'manchester city', 'man city', 'manchester united', 'man utd',
-      'newcastle', 'nottingham forest', 'southampton', 'sunderland', 'tottenham', 'spurs',
-      'west ham', 'wolverhampton', 'wolves',
-      'aberdeen', 'celtic', 'dundee', 'heart of midlothian', 'hearts', 'hibernian',
-      'kilmarnock', 'motherwell', 'rangers', 'ross county', 'st johnstone', 'st mirren'
-    ];
-    const PRIORITY_CLUBS = ['liverpool', 'manchester united', 'man utd', 'arsenal'];
-
-    function shouldHighlightEvent(ev) {
-      const comp = String(ev.competition || '').toLowerCase();
-      const title = String(ev.title || '').toLowerCase();
-      if (UEFA_CLUB_COMPETITIONS.some(c => comp.includes(c))) {
-        return ENGLISH_SCOTTISH_CLUBS.some(club => title.includes(club));
-      }
-      return PRIORITY_CLUBS.some(club => title.includes(club));
-    }
-
     /**
      * Escape HTML special characters before injecting text or attributes into DOM templates
      */
@@ -2804,9 +2783,8 @@
               const safeTitle = escapeHtml(ev.title);
               const safeComp = escapeHtml(ev.competition);
               const safeTime = escapeHtml(ev.time);
-              const highlightClass = shouldHighlightEvent(ev) ? 'highlight-team' : '';
               html += `
-                <div class="match-row ${ev.checked ? '' : 'is-unchecked'} ${highlightClass}" data-id="${safeId}">
+                <div class="match-row ${ev.checked ? '' : 'is-unchecked'}" data-id="${safeId}">
                   <div class="row-left">
                     <input
                       type="checkbox"
@@ -3341,6 +3319,7 @@
         image: { type: 'png', quality: 1 },
         html2canvas: {
           scale: 2,
+          windowWidth: 900,
           useCORS: true,
           allowTaint: false,
           backgroundColor: '#FFFFFF',
@@ -3396,7 +3375,19 @@
           doc.addImage(imgData, 'PNG', x, y, drawW, drawH);
         }
 
-        doc.save(exportFileName);
+        try {
+          const pdfBlob = doc.output('blob');
+          const blobUrl = URL.createObjectURL(pdfBlob);
+          const link = document.createElement('a');
+          link.href = blobUrl;
+          link.download = exportFileName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+        } catch (_) {
+          doc.save(exportFileName);
+        }
         showToast(
           `Exported ${exportFileName} (${activePages.length} page${activePages.length === 1 ? '' : 's'}) successfully!`,
           'success'
@@ -3734,8 +3725,11 @@
         showToast('Please select at least one fixture before printing.', 'error');
         return;
       }
+      const prevTitle = document.title;
+      document.title = getFormattedExportBaseName();
       applyAutoFormatClasses();
       const cleanup = () => {
+        document.title = prevTitle;
         clearAutoFormatClasses();
         window.removeEventListener('afterprint', cleanup);
       };
