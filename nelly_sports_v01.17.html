@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nelly Mc's Marbella - Sports Coverage (v01.16)</title>
+  <title>Nelly Mc's Marbella - Sports Coverage (v01.17)</title>
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
   <link rel="icon" type="image/webp" sizes="32x32" href="assets/images/favicon-32x32.webp">
   <link rel="icon" type="image/webp" sizes="16x16" href="assets/images/favicon-16x16.webp">
@@ -1307,7 +1307,7 @@
             </svg>
           </div>
           <h3>Nelly Mc's Sports Planner — How-To Guide</h3>
-          <span class="version-badge" id="helpModalVersionBadge">v01.16</span>
+          <span class="version-badge" id="helpModalVersionBadge">v01.17</span>
         </div>
         <button type="button" class="close-modal-btn" onclick="closeHelpModal()" aria-label="Close guide">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1415,11 +1415,11 @@
 
   <!-- Designer Credit (HTML View Only, Excluded from PDF & Print) -->
   <footer class="designer-credit no-export">
-    Created and Designed by Marc Bailey &middot; <span id="footerVersionLabel">v01.16</span>
+    Created and Designed by Marc Bailey &middot; <span id="footerVersionLabel">v01.17</span>
   </footer>
 
   <script>
-    const APP_VERSION = 'v01.16';
+    const APP_VERSION = 'v01.17';
     // Week start date (Monday) used for dynamic export filenames: dd_mmm_yyyy
     let WEEK_START_DATE = new Date(2026, 10, 23); // 2026-11-23
 
@@ -3347,8 +3347,7 @@
         const probeDiv = document.createElement('div');
         probeDiv.style.width = '1px';
         probeDiv.style.height = '1px';
-        const probePdf = await html2pdf().set(options).from(probeDiv).toPdf().get('pdf');
-        const doc = new probePdf.constructor(options.jsPDF);
+        const doc = await html2pdf().set(options).from(probeDiv).toPdf().get('pdf');
 
         const margin = 6;
         const pageW = doc?.internal?.pageSize?.getWidth ? doc.internal.pageSize.getWidth() : 210;
