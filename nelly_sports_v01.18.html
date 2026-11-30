@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nelly Mc's Marbella - Sports Coverage (v01.17)</title>
+  <title>Nelly Mc's Marbella - Sports Coverage (v01.18)</title>
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
   <link rel="icon" type="image/webp" sizes="32x32" href="assets/images/favicon-32x32.webp">
   <link rel="icon" type="image/webp" sizes="16x16" href="assets/images/favicon-16x16.webp">
@@ -1307,7 +1307,7 @@
             </svg>
           </div>
           <h3>Nelly Mc's Sports Planner — How-To Guide</h3>
-          <span class="version-badge" id="helpModalVersionBadge">v01.17</span>
+          <span class="version-badge" id="helpModalVersionBadge">v01.18</span>
         </div>
         <button type="button" class="close-modal-btn" onclick="closeHelpModal()" aria-label="Close guide">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1415,11 +1415,11 @@
 
   <!-- Designer Credit (HTML View Only, Excluded from PDF & Print) -->
   <footer class="designer-credit no-export">
-    Created and Designed by Marc Bailey &middot; <span id="footerVersionLabel">v01.17</span>
+    Created and Designed by Marc Bailey &middot; <span id="footerVersionLabel">v01.18</span>
   </footer>
 
   <script>
-    const APP_VERSION = 'v01.17';
+    const APP_VERSION = 'v01.18';
     // Week start date (Monday) used for dynamic export filenames: dd_mmm_yyyy
     let WEEK_START_DATE = new Date(2026, 10, 23); // 2026-11-23
 
@@ -3314,6 +3314,10 @@
       activePages.forEach(pageEl => pageEl.classList.add('pdf-export-mode'));
 
       const isMobileViewport = window.innerWidth <= 768;
+      const savedScrollX = window.scrollX || window.pageXOffset || 0;
+      const savedScrollY = window.scrollY || window.pageYOffset || 0;
+      window.scrollTo(0, 0);
+
       const options = {
         margin: [6, 6, 6, 6],
         filename: exportFileName,
@@ -3321,10 +3325,28 @@
         html2canvas: {
           scale: isMobileViewport ? 1.5 : 2,
           windowWidth: 900,
+          scrollX: 0,
+          scrollY: 0,
           useCORS: true,
           allowTaint: false,
           backgroundColor: '#FFFFFF',
-          logging: false
+          logging: false,
+          onclone: clonedDoc => {
+            clonedDoc.documentElement.style.margin = '0';
+            clonedDoc.documentElement.style.padding = '0';
+            clonedDoc.body.style.margin = '0';
+            clonedDoc.body.style.padding = '0';
+            clonedDoc.body.style.background = '#FFFFFF';
+            clonedDoc.body.style.display = 'block';
+            clonedDoc.body.style.width = '820px';
+            const clonedWrapper = clonedDoc.getElementById('posterPagesWrapper');
+            if (clonedWrapper) {
+              clonedWrapper.style.width = '820px';
+              clonedWrapper.style.maxWidth = '820px';
+              clonedWrapper.style.margin = '0';
+              clonedWrapper.style.padding = '0';
+            }
+          }
         },
         jsPDF: {
           unit: 'mm',
@@ -3402,6 +3424,7 @@
         document.title = prevTitle;
         clearAutoFormatClasses();
         wrapper.classList.remove('pdf-export-mode');
+        window.scrollTo(savedScrollX, savedScrollY);
         btn.disabled = false;
         label.textContent = 'Export to .pdf';
       }
