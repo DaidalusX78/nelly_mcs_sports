@@ -1,0 +1,4024 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nelly Mc's Marbella - Sports Coverage (v01.27)</title>
+  <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+  <link rel="icon" type="image/webp" sizes="32x32" href="assets/images/favicon-32x32.webp">
+  <link rel="icon" type="image/webp" sizes="16x16" href="assets/images/favicon-16x16.webp">
+  <link rel="apple-touch-icon" sizes="128x128" href="assets/images/favicon-128x128.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- html2pdf.js bundle (includes jsPDF + html2canvas) for direct .pdf download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+    integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <style>
+    :root {
+      --brand-teal: #3B9CA4;
+      --brand-teal-dark: #28757C;
+      --brand-teal-light: #EBF6F7;
+      --text-dark: #1E293B;
+      --text-muted: #64748B;
+      --bg-page: #F1F5F9;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      font-weight: 500;
+      font-size: 17px;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      padding: 30px 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    /* Sticky Header Container (Scroll-Locked, Hidden in PDF & Print) */
+    .sticky-header-container {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background-color: var(--white);
+      padding: 14px 18px 12px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      box-sizing: border-box;
+    }
+
+    /* Interactive Control Bar (Hidden in PDF & Print) */
+    .control-bar {
+      width: 100%;
+      box-sizing: border-box;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background: var(--white);
+      color: var(--text-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #F8FAFC;
+      border-color: #94A3B8;
+    }
+
+    .btn-danger {
+      border-color: #FECDD3;
+      background: #FFF1F2;
+      color: #BE123C;
+    }
+
+    .btn-danger:hover {
+      background: #FFE4E6;
+      border-color: #FDA4AF;
+    }
+
+    .btn-primary {
+      background: var(--brand-teal);
+      border-color: var(--brand-teal);
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-teal-dark);
+      border-color: var(--brand-teal-dark);
+    }
+
+    .btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+    }
+
+    .version-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(59, 156, 164, 0.14);
+      color: #3B9CA4;
+      border: 1px solid rgba(59, 156, 164, 0.35);
+      user-select: none;
+    }
+
+    .btn.btn-active {
+      background: var(--brand-teal-light);
+      border-color: var(--brand-teal);
+      color: var(--brand-teal-dark);
+    }
+
+    .week-picker-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 6px 3px 10px;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+    }
+
+    .week-picker-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      user-select: none;
+    }
+
+    .week-picker-date-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .week-picker-display {
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      padding: 2px 4px;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .week-picker-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .add-select {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #CBD5E1;
+      background-color: var(--white);
+      color: var(--text-dark);
+      cursor: pointer;
+      outline: none;
+      transition: all 0.15s ease;
+      height: 35px;
+    }
+
+    .add-select:hover,
+    .add-select:focus {
+      background-color: #F8FAFC;
+      border-color: var(--brand-teal);
+    }
+
+    .drawer-section {
+      display: none;
+    }
+
+    .drawer-section.open {
+      display: block;
+    }
+
+    .drawer-section.open+.drawer-section.open {
+      border-top: 1px solid #E2E8F0;
+      padding-top: 14px;
+    }
+
+    /* Manual Add Event & Text Drawer (Hidden on PDF & Print) */
+    .add-panel {
+      width: 100%;
+      background: #F8FAFC;
+      padding: 18px 20px;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      box-sizing: border-box;
+    }
+
+    .add-panel.open {
+      display: flex;
+    }
+
+    .add-section-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--brand-teal-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    .add-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-field label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .form-field input,
+    .form-field select {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 8px 10px;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      color: var(--text-dark);
+      background: var(--white);
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+      outline: none;
+      border-color: var(--brand-teal);
+      box-shadow: 0 0 0 2px var(--brand-teal-light);
+    }
+
+    /* Custom Text / Notes rendered inside Poster Page */
+    .custom-notes-section {
+      margin-top: 28px;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .custom-note-row {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 8px 36px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      transition: border-color 0.15s ease;
+    }
+
+    .custom-note-row .row-left {
+      justify-content: center;
+      width: 100%;
+    }
+
+    .custom-note-row .delete-row-btn {
+      position: absolute;
+      right: 8px;
+    }
+
+    .note-text {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    /* Page Credit Footer (Shown in HTML only, hidden in PDF & Print) */
+    .designer-credit {
+      width: 100%;
+      max-width: 800px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 4px 0 16px;
+    }
+
+    .status-toast {
+      width: 100%;
+      max-width: 800px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-toast.show {
+      display: block;
+    }
+
+    .status-toast.info {
+      background: var(--brand-teal-light);
+      color: var(--brand-teal-dark);
+      border: 1px solid #B6E0E4;
+    }
+
+    .status-toast.success {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+    }
+
+    .status-toast.error {
+      background: #FFF1F2;
+      color: #9F1239;
+      border: 1px solid #FECDD3;
+    }
+
+    /* Circular Help Guide Button */
+    .help-circle-btn {
+      background: var(--brand-teal-light);
+      border: 1px solid #B6E0E4;
+      color: var(--brand-teal-dark);
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .help-circle-btn:hover {
+      background: var(--brand-teal);
+      color: #FFFFFF;
+      border-color: var(--brand-teal);
+      transform: scale(1.05);
+    }
+
+    /* How-To Guide Modal */
+    .help-modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .help-modal-backdrop.show {
+      display: flex;
+    }
+
+    .help-modal-card {
+      background: #FFFFFF;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      border: 1px solid #E2E8F0;
+      animation: modalFadeIn 0.2s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-12px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .help-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-bottom: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      border-radius: 14px 14px 0 0;
+    }
+
+    .help-modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .help-modal-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--brand-teal-light);
+      color: var(--brand-teal-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .help-modal-header h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      font-family: 'Raleway', sans-serif;
+    }
+
+    .close-modal-btn,
+    .help-modal-close {
+      background: transparent;
+      border: none;
+      color: #64748B;
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s ease;
+    }
+
+    .close-modal-btn:hover,
+    .help-modal-close:hover {
+      color: #BE123C;
+      background: #FFE4E6;
+    }
+
+    .help-modal-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .guide-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--brand-teal);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .guide-step div {
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      line-height: 1.45;
+    }
+
+    .guide-step div strong {
+      display: block;
+      color: var(--brand-teal-dark);
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+
+    .guide-step div p {
+      margin: 0;
+      color: #475569;
+    }
+
+    .guide-step div kbd {
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 0.8rem;
+      font-family: monospace;
+      color: #0F172A;
+    }
+
+    /* Poster Pages Wrapper */
+    #posterPagesWrapper {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    /* Poster / A4 Page Container (Exact user styling) */
+    .poster-page {
+      background: var(--white);
+      width: 100%;
+      max-width: 800px;
+      min-height: 1050px;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Header & Logo */
+    .poster-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .brand-logo {
+      max-width: 200px;
+      height: auto;
+      margin-bottom: 5px;
+      display: inline-block;
+    }
+
+    .week-banner {
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      padding: 12px 20px;
+    }
+
+    .helper-subtext {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Sport Category Headers */
+    .sport-category {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 6px;
+    }
+
+    .sport-category h2 {
+      color: var(--text-dark);
+      font-size: 1.2rem;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+    }
+
+    .mt-large {
+      margin-top: 45px;
+    }
+
+    /* Day Sections */
+    .day-group {
+      margin-bottom: 22px;
+    }
+
+    .day-title {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--brand-teal);
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+
+    /* Individual Match Rows */
+    .match-row {
+      font-size: 17px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 6px 18px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+    }
+
+    .match-row:not(.is-unchecked),
+    .custom-note-row:not(.is-unchecked) {
+      border: 1px solid rgba(59, 156, 164, 0.45);
+    }
+
+    .row-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    /* Custom Checkbox */
+    .event-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #94A3B8;
+      border-radius: 5px;
+      background-color: var(--white);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .event-checkbox:hover {
+      border-color: var(--brand-teal);
+    }
+
+    .event-checkbox:checked {
+      background-color: var(--brand-teal);
+      border-color: var(--brand-teal);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/%3E%3C/svg%3E");
+      background-size: 85% 85%;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .fixture-info {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      column-gap: 14px;
+      row-gap: 2px;
+      align-items: center;
+      padding-left: 3ch;
+      cursor: pointer;
+    }
+
+    .competition-logo {
+      grid-column: 1;
+      grid-row: 1;
+      width: 48px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      justify-self: center;
+    }
+
+    .competition-logo img {
+      width: auto;
+      height: auto;
+      max-width: 48px;
+      max-height: 28px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .teams {
+      grid-column: 2;
+      grid-row: 1;
+      font-weight: 500;
+      font-size: 1.2rem;
+      line-height: 1.3;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      min-height: 28px;
+    }
+
+    /* Competition Subtitle */
+    .competition-badge {
+      grid-column: 2;
+      grid-row: 2;
+      font-size: 0.7rem;
+      font-weight: 500;
+      font-style: italic;
+      letter-spacing: 0.5px;
+      color: var(--text-dark);
+      margin-top: -2px;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 28px;
+    }
+
+    /* Kickoff / Event Time (Aligned inline with .teams and .competition-logo) */
+    .kickoff-time {
+      font-weight: 500;
+      font-size: 1.2rem;
+      line-height: 1.3;
+      color: var(--text-dark);
+      background: var(--white);
+      padding: 0 12px;
+      height: 28px;
+      box-sizing: border-box;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .edit-row-btn {
+      background: transparent;
+      border: none;
+      color: #94A3B8;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 4px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .edit-row-btn:hover {
+      color: var(--brand-teal-dark);
+      background: var(--brand-teal-light);
+    }
+
+    .delete-row-btn {
+      background: transparent;
+      border: none;
+      color: #94A3B8;
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .delete-row-btn:hover {
+      color: #BE123C;
+      background: #FFE4E6;
+    }
+
+    .empty-state {
+      background: var(--white);
+      width: 100%;
+      max-width: 800px;
+      padding: 50px 30px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      display: none;
+    }
+
+    .empty-state.show {
+      display: block;
+    }
+
+    /* Direct PDF Export Mode (Matches Print Output Exactly) */
+    .pdf-export-mode {
+      gap: 0 !important;
+    }
+
+    .pdf-export-mode .poster-page,
+    .poster-page.pdf-export-mode {
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-height: auto !important;
+      padding: 35px 45px;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .pdf-export-mode .poster-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .pdf-export-mode .no-export,
+    .pdf-export-mode .match-row.is-unchecked,
+    .pdf-export-mode .custom-note-row.is-unchecked,
+    .pdf-export-mode .custom-notes-section.all-unchecked,
+    .pdf-export-mode .day-group.all-unchecked,
+    .pdf-export-mode .sport-block.all-unchecked,
+    .pdf-export-mode .poster-page.all-unchecked {
+      display: none !important;
+    }
+
+    .pdf-export-mode .match-row,
+    .pdf-export-mode .custom-note-row {
+      border-color: transparent !important;
+    }
+
+    /* Auto-format density tiers (keep each poster section fitted to 1 page, max 2 PDF pages total) */
+    .poster-page.auto-format-medium {
+      min-height: auto !important;
+      padding: 24px 36px !important;
+    }
+
+    .poster-page.auto-format-medium .poster-header {
+      margin-bottom: 16px;
+    }
+
+    .poster-page.auto-format-medium .brand-logo {
+      max-width: 190px;
+      margin-bottom: 10px;
+    }
+
+    .poster-page.auto-format-medium .week-banner {
+      font-size: 1.05rem;
+      padding: 6px 12px;
+    }
+
+    .poster-page.auto-format-medium .sport-category {
+      margin-bottom: 12px;
+    }
+
+    .poster-page.auto-format-medium .day-group {
+      margin-bottom: 12px;
+    }
+
+    .poster-page.auto-format-medium .day-title {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .poster-page.auto-format-medium .match-row {
+      padding: 4px 10px;
+    }
+
+    .poster-page.auto-format-medium .competition-logo {
+      width: 40px;
+      height: 24px;
+    }
+
+    .poster-page.auto-format-medium .competition-logo img {
+      width: auto;
+      height: auto;
+      max-width: 40px;
+      max-height: 24px;
+    }
+
+    .poster-page.auto-format-medium .teams,
+    .poster-page.auto-format-medium .kickoff-time {
+      font-size: 1.05rem;
+      min-height: 24px;
+      height: 24px;
+    }
+
+    .poster-page.auto-format-compact {
+      min-height: auto !important;
+      padding: 22px 30px !important;
+    }
+
+    .poster-page.auto-format-compact .poster-header {
+      margin-bottom: 14px;
+    }
+
+    .poster-page.auto-format-compact .brand-logo {
+      max-width: 170px;
+      margin-bottom: 8px;
+    }
+
+    .poster-page.auto-format-compact .week-banner {
+      font-size: 1rem;
+      padding: 4px 10px;
+    }
+
+    .poster-page.auto-format-compact .sport-category {
+      margin-bottom: 10px;
+    }
+
+    .poster-page.auto-format-compact .mt-large {
+      margin-top: 18px;
+    }
+
+    .poster-page.auto-format-compact .day-group {
+      margin-bottom: 14px;
+    }
+
+    .poster-page.auto-format-compact .day-title {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .poster-page.auto-format-compact .match-row {
+      padding: 3px 6px;
+    }
+
+    .poster-page.auto-format-compact .fixture-info {
+      grid-template-columns: 34px 1fr;
+      column-gap: 8px;
+      row-gap: 1px;
+    }
+
+    .poster-page.auto-format-compact .competition-logo {
+      width: 34px;
+      height: 22px;
+    }
+
+    .poster-page.auto-format-compact .competition-logo img {
+      width: auto;
+      height: auto;
+      max-width: 34px;
+      max-height: 22px;
+    }
+
+    .poster-page.auto-format-compact .teams {
+      font-size: 0.92rem;
+      min-height: 22px;
+    }
+
+    .poster-page.auto-format-compact .competition-badge {
+      font-size: 0.62rem;
+    }
+
+    .poster-page.auto-format-compact .kickoff-time {
+      font-size: 0.92rem;
+      padding: 0 6px;
+      height: 22px;
+    }
+
+    .poster-page.auto-format-ultra {
+      min-height: auto !important;
+      padding: 14px 22px !important;
+    }
+
+    .poster-page.auto-format-ultra .poster-header {
+      margin-bottom: 8px;
+    }
+
+    .poster-page.auto-format-ultra .brand-logo {
+      max-width: 130px;
+      margin-bottom: 4px;
+    }
+
+    .poster-page.auto-format-ultra .week-banner {
+      font-size: 0.92rem;
+      padding: 2px 8px;
+    }
+
+    .poster-page.auto-format-ultra .sport-category {
+      margin-bottom: 6px;
+      padding-bottom: 2px;
+    }
+
+    .poster-page.auto-format-ultra .sport-category h2 {
+      font-size: 1rem;
+    }
+
+    .poster-page.auto-format-ultra .mt-large {
+      margin-top: 12px;
+    }
+
+    .poster-page.auto-format-ultra .day-group {
+      margin-bottom: 8px;
+    }
+
+    .poster-page.auto-format-ultra .day-title {
+      font-size: 0.88rem;
+      margin-bottom: 2px;
+    }
+
+    .poster-page.auto-format-ultra .match-row {
+      padding: 1px 4px;
+    }
+
+    .poster-page.auto-format-ultra .fixture-info {
+      grid-template-columns: 26px 1fr;
+      column-gap: 6px;
+      row-gap: 0;
+    }
+
+    .poster-page.auto-format-ultra .competition-logo {
+      width: 26px;
+      height: 18px;
+    }
+
+    .poster-page.auto-format-ultra .competition-logo img {
+      width: auto;
+      height: auto;
+      max-width: 26px;
+      max-height: 18px;
+    }
+
+    .poster-page.auto-format-ultra .teams {
+      font-size: 0.78rem;
+      line-height: 1.15;
+      min-height: 18px;
+    }
+
+    .poster-page.auto-format-ultra .competition-badge {
+      font-size: 0.55rem;
+      line-height: 1.1;
+    }
+
+    .poster-page.auto-format-ultra .kickoff-time {
+      font-size: 0.78rem;
+      padding: 0 4px;
+      height: 18px;
+    }
+
+    .poster-page.auto-format-ultra .custom-notes-section {
+      margin-top: 10px;
+      padding-top: 6px;
+    }
+
+    .poster-page.auto-format-ultra .note-text {
+      font-size: 1rem;
+    }
+
+    .poster-page.auto-format-compact .row-left,
+    .poster-page.auto-format-ultra .row-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .poster-page.auto-format-compact .fixture-info,
+    .poster-page.auto-format-ultra .fixture-info {
+      min-width: 0;
+    }
+
+    .poster-page.auto-format-compact .row-right,
+    .poster-page.auto-format-ultra .row-right {
+      flex-shrink: 0;
+    }
+
+    /* Print / PDF Export Optimization */
+    .pdf-export-mode .poster-page {
+      width: 820px !important;
+      max-width: 820px !important;
+      min-width: 820px !important;
+      box-sizing: border-box !important;
+    }
+
+    .pdf-export-mode .match-row {
+      flex-direction: row !important;
+      align-items: flex-start !important;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+
+      body {
+        background: none !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-export,
+      .match-row.is-unchecked,
+      .custom-note-row.is-unchecked,
+      .custom-notes-section.all-unchecked,
+      .day-group.all-unchecked,
+      .sport-block.all-unchecked,
+      .poster-page.all-unchecked {
+        display: none !important;
+      }
+
+      .match-row,
+      .custom-note-row {
+        border-color: transparent !important;
+      }
+
+      #posterPagesWrapper {
+        gap: 0 !important;
+        max-width: 100% !important;
+      }
+
+      .day-group,
+      .match-row,
+      .custom-note-row {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .poster-page {
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+        padding: 20px 36px;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .poster-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    /* Responsive Mobile Tweaks */
+    @media (max-width: 600px) {
+      .poster-page {
+        padding: 25px 20px;
+        min-height: auto;
+      }
+
+      .match-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 8px 10px;
+      }
+
+      .row-right {
+        align-self: flex-end;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sticky Header Container (Scroll Locked, Hidden in PDF & Print) -->
+  <div class="sticky-header-container no-export">
+    <div class="control-bar no-export">
+      <div class="control-group">
+        <div class="week-picker-box">
+          <label for="toolbarWeekDate" class="week-picker-label">Week:</label>
+          <div class="week-picker-date-wrap" onclick="openWeekDatePicker()"
+            title="Pick any date (auto-snaps to Monday of that week)">
+            <span id="toolbarWeekDisplay" class="week-picker-display">23/11/2026</span>
+            <input type="date" id="toolbarWeekDate" class="week-picker-input" value="2026-12-07"
+              aria-label="Select week start date" />
+          </div>
+          <button type="button" id="fetchWeekBtn" class="btn btn-primary" onclick="fetchWeekInBrowser()"
+            title="Fetch live Monday–Sunday fixtures (11:30–23:59 Madrid time)">
+            <span id="fetchWeekLabel">Select Week</span>
+          </button>
+        </div>
+        <select id="addDropdownSelect" class="btn add-select" onchange="handleAddSelect(this.value)"
+          aria-label="Add event or announcement">
+          <option value="" disabled selected>+ Add</option>
+          <option value="event">Add Event</option>
+          <option value="note">Add Announcement</option>
+        </select>
+        <button type="button" class="btn btn-danger" onclick="deleteUncheckedEvents()">
+          Clear Unchecked (<span id="uncheckedCount">0</span>)
+        </button>
+        <button type="button" class="btn" onclick="resetAllEvents()">Reset All</button>
+        <button type="button" id="undoBtn" class="btn" onclick="undoLastAction()" title="Undo last action (Ctrl+Z)"
+          disabled style="opacity: 0.45; cursor: not-allowed;">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a5 5 0 015 5v2m-15-7l4-4m-4 4l4 4" />
+          </svg>
+          <span>Undo</span>
+        </button>
+      </div>
+
+      <div class="control-group">
+        <button type="button" id="updateWebsiteBtn" class="btn" onclick="exportToWebsiteCSV()"
+          title="Direct website push coming soon" disabled style="opacity: 0.45; cursor: not-allowed;">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Update Website</span>
+        </button>
+
+        <button type="button" class="btn" onclick="printSchedule()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Print</span>
+        </button>
+
+        <button type="button" id="exportPdfBtn" class="btn btn-primary" onclick="exportToPDF()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span id="exportPdfLabel">Export to .pdf</span>
+        </button>
+
+        <button type="button" id="helpGuideBtn" class="help-circle-btn no-export" onclick="openHelpModal()"
+          title="How-To Guide" aria-label="Open How-To Guide">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Manual Event & Custom Text Panel (Hidden in PDF & Print) -->
+    <div id="addPanel" class="add-panel no-export">
+      <div id="addEventSection" class="drawer-section">
+        <div class="add-section-title" style="display: flex; justify-content: space-between; align-items: center;">
+          <span>Add Sporting Event</span>
+          <button type="button" onclick="toggleDrawerSection('event')" title="Close"
+            style="background:none; border:none; font-size:1.3rem; line-height:1; cursor:pointer; color:#94A3B8; padding:0 4px;">&times;</button>
+        </div>
+        <div class="add-form-grid">
+          <div class="form-field">
+            <label for="newSport">Sport</label>
+            <select id="newSport" onchange="handleSportSelectChange()">
+              <option value="Football">Football</option>
+              <option value="GAA">GAA</option>
+              <option value="Rugby Union">Rugby Union</option>
+              <option value="Golf">Golf</option>
+              <option value="Darts">Darts</option>
+              <option value="Formula One">Formula One</option>
+              <option value="Custom">Custom...</option>
+            </select>
+          </div>
+          <div id="customSportField" class="form-field" style="display: none;">
+            <label for="newCustomSport">Custom Sport Name</label>
+            <input type="text" id="newCustomSport" placeholder="e.g. Boxing, Tennis, Snooker" />
+          </div>
+          <div class="form-field">
+            <label for="newCompetition">Competition / Subtitle</label>
+            <input type="text" id="newCompetition" placeholder="e.g. Premier League" value="Premier League" />
+          </div>
+          <div class="form-field">
+            <label for="newDate">Date</label>
+            <input type="date" id="newDate" value="2026-12-07" />
+          </div>
+          <div class="form-field">
+            <label for="newTime">Madrid Time (11:30–23:59)</label>
+            <input type="time" id="newTime" value="20:00" min="11:30" max="23:59" />
+          </div>
+          <div class="form-field" style="grid-column: span 2;">
+            <label for="newTitle">Match / Event Title</label>
+            <input type="text" id="newTitle" placeholder="e.g. Livepool vs Arsenal" />
+          </div>
+          <div class="form-field">
+            <label for="newEventPage">Poster Page</label>
+            <select id="newEventPage" onchange="toggleCustomPageInput('newEventPage', 'newEventCustomPageWrap')">
+              <option value="1">Page 1</option>
+              <option value="2">Page 2</option>
+              <option value="custom">Custom...</option>
+            </select>
+          </div>
+          <div class="form-field" id="newEventCustomPageWrap" style="display: none;">
+            <label for="newEventCustomPage">Custom Page #</label>
+            <input type="number" id="newEventCustomPage" min="1" max="20" value="3" />
+          </div>
+          <div class="form-field">
+            <button type="button" class="btn btn-primary" style="justify-content: center;"
+              onclick="addManualEvent()">Add Event</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="addNoteSection" class="drawer-section">
+        <div class="add-section-title" style="display: flex; justify-content: space-between; align-items: center;">
+          <span>Add Additional Text / Announcement</span>
+          <button type="button" onclick="toggleDrawerSection('note')" title="Close"
+            style="background:none; border:none; font-size:1.3rem; line-height:1; cursor:pointer; color:#94A3B8; padding:0 4px;">&times;</button>
+        </div>
+        <div class="add-form-grid">
+          <div class="form-field" style="grid-column: span 3;">
+            <label for="newNoteText">Banner / Footer Text</label>
+            <input type="text" id="newNoteText"
+              placeholder="e.g. Live Music after the final whistle · Kitchen open until 23:00" />
+          </div>
+          <div class="form-field">
+            <label for="newNotePage">Poster Page</label>
+            <select id="newNotePage" onchange="toggleCustomPageInput('newNotePage', 'newNoteCustomPageWrap')">
+              <option value="1">Page 1</option>
+              <option value="2">Page 2</option>
+              <option value="custom">Custom...</option>
+            </select>
+          </div>
+          <div class="form-field" id="newNoteCustomPageWrap" style="display: none;">
+            <label for="newNoteCustomPage">Custom Page #</label>
+            <input type="number" id="newNoteCustomPage" min="1" max="20" value="3" />
+          </div>
+          <div class="form-field">
+            <button type="button" class="btn btn-primary" style="justify-content: center;" onclick="addCustomText()">Add
+              Text</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Feedback Banner (Scroll-Locked with Controls) -->
+    <div id="statusToast" class="status-toast no-export"></div>
+  </div>
+
+  <!-- How-To Guide Modal (Hidden in PDF & Print) -->
+  <div id="helpModal" class="help-modal-backdrop no-export" onclick="if(event.target===this)closeHelpModal()">
+    <div class="help-modal-card">
+      <div class="help-modal-header">
+        <div class="help-modal-title-wrap">
+          <div class="help-modal-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <h3>Nelly Mc's Sports Planner — How-To Guide</h3>
+          <span class="version-badge" id="helpModalVersionBadge">v01.27</span>
+        </div>
+        <button type="button" class="close-modal-btn" onclick="closeHelpModal()" aria-label="Close guide">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="help-modal-body">
+        <div class="guide-step">
+          <span class="step-num">1</span>
+          <div>
+            <strong>Pick Week &amp; Select Fixtures</strong>
+            <p>Select any date in the week selector (auto-snaps to Monday). Click <em>Select Week</em> to load live
+              fixtures across Football, GAA, Rugby Union, Golf, Darts, and F1 (11:30–23:59 Madrid CET).</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="step-num">2</span>
+          <div>
+            <strong>Select &amp; Filter Fixtures</strong>
+            <p>Tick or untick fixtures to include or exclude them from the poster. Click <em>Clear Unchecked</em> to
+              remove all deselected fixtures in one click.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Add Events &amp; Announcements</strong>
+            <p>Use the <em>+ Add</em> dropdown to choose <em>Add Event</em> (supports standard sports plus
+              <em>Custom...</em> for Boxing, Snooker, Tennis, etc.) or <em>Add Announcement</em> to insert banner
+              notices (like Kitchen Times, Live Music, or Happy Hours).
+            </p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="step-num">4</span>
+          <div>
+            <strong>Undo Mistakes (<kbd>Ctrl+Z</kbd>)</strong>
+            <p>Accidentally removed or changed something? Click <em>Undo</em> or press <kbd>Ctrl+Z</kbd>
+              (<kbd>Cmd+Z</kbd> on Mac) to revert up to 30 recent actions.</p>
+          </div>
+        </div>
+        <div class="guide-step">
+          <span class="step-num">5</span>
+          <div>
+            <strong>Update Website &amp; Print / Export PDF</strong>
+            <p>Click <em>Update Website</em> to download the formatted CMS CSV for the live website schedule. Click
+              <em>Export to .pdf</em> or <em>Print</em> to generate high-resolution print-ready posters (smart
+              auto-formatting balances pages automatically).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Event Modal (Hidden in PDF & Print) -->
+  <div id="editEventModal" class="help-modal-backdrop no-export" onclick="if(event.target===this)closeEditEventModal()">
+    <div class="help-modal-card" style="max-width: 520px;">
+      <div class="help-modal-header">
+        <div class="help-modal-title-wrap">
+          <h3 class="help-modal-title">Edit Fixture Details</h3>
+        </div>
+        <button type="button" class="help-modal-close" onclick="closeEditEventModal()" aria-label="Close edit dialog">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="help-modal-body" style="gap: 12px;">
+        <input type="hidden" id="editEventId" />
+        <div class="add-form-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="form-field" style="grid-column: span 2;">
+            <label for="editEventTitle">Match / Event Title</label>
+            <input type="text" id="editEventTitle" />
+          </div>
+          <div class="form-field">
+            <label for="editEventSport">Sport Category</label>
+            <input type="text" id="editEventSport" />
+          </div>
+          <div class="form-field">
+            <label for="editEventCompetition">Competition / Subtitle</label>
+            <input type="text" id="editEventCompetition" />
+          </div>
+          <div class="form-field">
+            <label for="editEventDate">Date</label>
+            <input type="date" id="editEventDate" />
+          </div>
+          <div class="form-field">
+            <label for="editEventTime">Madrid Time (11:30–23:59)</label>
+            <input type="time" id="editEventTime" min="11:30" max="23:59" />
+          </div>
+          <div class="form-field">
+            <label for="editEventPage">Poster Page</label>
+            <input type="number" id="editEventPage" min="1" max="20" value="1" />
+          </div>
+          <div class="form-field"
+            style="justify-content: flex-end; flex-direction: row; gap: 8px; align-items: flex-end;">
+            <button type="button" class="btn" onclick="closeEditEventModal()">Cancel</button>
+            <button type="button" class="btn btn-primary" onclick="saveEditedEvent()">Save Changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Final Printable / Exportable Poster Pages -->
+  <div id="posterPagesWrapper"></div>
+
+  <!-- Empty State if User Deletes Every Fixture -->
+  <div id="emptyState" class="empty-state no-export">
+    <p style="margin-bottom: 16px; color: #475569;">All sporting fixtures have been removed from the schedule.</p>
+    <button type="button" class="btn btn-primary" onclick="resetAllEvents()">Restore Full Weekly Schedule</button>
+  </div>
+
+  <!-- Designer Credit (HTML View Only, Excluded from PDF & Print) -->
+  <footer class="designer-credit no-export">
+    Created and Designed by Marc Bailey &middot; <span id="footerVersionLabel">v01.27</span>
+  </footer>
+
+  <script>
+    const APP_VERSION = 'v01.27';
+    // Week start date (Monday) used for dynamic export filenames: dd_mmm_yyyy
+    let WEEK_START_DATE = new Date(2026, 11, 7); // 2026-12-07
+
+    function getWeekBannerText(dateObj = WEEK_START_DATE) {
+      const d = dateObj.getDate();
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const suffix = (d >= 11 && d <= 13) ? 'th' : (d % 10 === 1 ? 'st' : (d % 10 === 2 ? 'nd' : (d % 10 === 3 ? 'rd' : 'th')));
+      return `Sports coverage - Week Starting ${d}${suffix} ${months[dateObj.getMonth()]}`;
+    }
+
+    function getFormattedExportBaseName(dateObj = WEEK_START_DATE) {
+      const dd = String(dateObj.getDate()).padStart(2, '0');
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const mmm = months[dateObj.getMonth()];
+      const yyyy = dateObj.getFullYear();
+      return `Nelly Mc's Weekly_Sport_${dd}_${mmm}_${yyyy}`;
+    }
+
+    const NELLY_MCS_LOGO_LOCAL_URL = "assets/images/Nelly%20Mcs%20Logo.webp";
+
+    // Google Drive direct embed URL for Nelly Mc's Marbella logo (File ID: 1zC0Q5wiMXWl9kzH9K-XRnVoGeAk5CAFJ)
+    const NELLY_MCS_LOGO_DRIVE_URL = "https://lh3.googleusercontent.com/d/1zC0Q5wiMXWl9kzH9K-XRnVoGeAk5CAFJ";
+
+    // Embedded PNG fallback in case offline or Drive cross-origin blocks loading
+    const NELLY_MCS_LOGO_FALLBACK = "data:image/webp;base64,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";
+
+    /**
+     * Format YYYY-MM-DD into "Monday 23rd November"
+     */
+    function formatPosterDate(isoDate) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const dayName = days[dateObj.getDay()];
+      const monthName = months[dateObj.getMonth()];
+      const suffix = (d >= 11 && d <= 13) ? 'th' : (d % 10 === 1 ? 'st' : (d % 10 === 2 ? 'nd' : (d % 10 === 3 ? 'rd' : 'th')));
+      return `${dayName} ${d}${suffix} ${monthName}`;
+    }
+
+    function getBadgeTypeForSport(sport, competition = '') {
+      const comp = (competition || '').toLowerCase();
+      if (comp.includes('champions league')) return 'ucl';
+      if (comp.includes('europa league')) return 'uel';
+      if (comp.includes('conference league')) return 'uecl';
+      if (comp.includes('scottish') || comp.includes('old firm')) return 'scottish-premiership';
+      if (comp.includes('nations league')) return 'nations-league';
+      if (comp.includes('fa cup')) return 'fa-cup';
+      if (comp.includes('carabao') || comp.includes('league cup') || comp.includes('efl cup')) return 'carabao-cup';
+      if (comp.includes('efl championship') || comp.includes('sky bet championship')) return 'efl-championship';
+      if (comp.includes('premier league')) return 'premier-league';
+      if (comp.includes('6 nations') || comp.includes('six nations')) return 'six-nations';
+      if (comp.includes('champions cup')) return 'rugby-champions-cup';
+      if (comp.includes('united rugby championship') || comp.includes('urc')) return 'urc';
+      if (comp.includes('autumn nations') || comp.includes('nations championship')) return 'rugby-intl';
+      if (comp.includes('masters')) return 'golf-masters';
+      if (comp.includes('the open') || comp.includes('open championship')) return 'golf-theopen';
+      if (comp.includes('u.s. open') || comp.includes('us open')) return 'golf-usopen';
+      if (comp.includes('pga championship')) return 'pga-championship';
+      if (comp.includes('dp world') || comp.includes('european tour')) return 'dp-world-tour';
+      if (comp.includes('pga tour') || comp.includes('pga')) return 'pga-tour';
+      if (comp.includes('grand prix') || comp.includes('formula')) return 'f1';
+      if (comp.includes('cheltenham')) return 'cheltenham';
+      if (comp.includes('punchestown')) return 'punchestown';
+      if (comp.includes('darts') || comp.includes('pdc')) return 'darts';
+      if (
+        comp.includes('gaa') ||
+        comp.includes('hurling') ||
+        comp.includes('gaelic') ||
+        comp.includes('leinster') ||
+        comp.includes('munster') ||
+        comp.includes('ulster') ||
+        comp.includes('connacht') ||
+        comp.includes('all-ireland')
+      ) {
+        return 'gaa';
+      }
+
+      const map = {
+        'Football': 'premier-league',
+        'Golf': 'pga-tour',
+        'Rugby Union': 'rugby-intl',
+        'Formula One': 'f1',
+        'Darts': 'darts',
+        'GAA': 'gaa'
+      };
+      return map[sport] || 'custom';
+    }
+
+    /**
+     * Weekly schedule JSON data for Monday, December 7, 2026 – Sunday, December 13, 2026
+     * Local Madrid Time (CET), filtered strictly between 11:30 and 23:59
+     */
+    const SCHEDULE_DATA = {
+      "metadata": {
+        "date_range": {
+          "from": "2026-12-07",
+          "to": "2026-12-13"
+        },
+        "timezone": "CET/CEST (+01:00)",
+        "time_filter": "11:30-23:59",
+        "generated_at": "2026-12-07T17:29:00+01:00"
+      },
+      "events": [
+        {
+          "sport": "Football",
+          "competition": "FA Cup",
+          "stage": "second-round",
+          "home_team": "Guiseley",
+          "away_team": "Notts County",
+          "venue": "Nethermoor Park, Guiseley",
+          "date": "2026-12-07",
+          "time_cet": "20:30",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "Viking FK",
+          "away_team": "Feyenoord Rotterdam",
+          "venue": "Viking Stadion, Stavanger",
+          "date": "2026-12-08",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "Villarreal",
+          "away_team": "Sabah FK",
+          "venue": "Estadio de la Cerámica, Villarreal",
+          "date": "2026-12-08",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "AEK Athens",
+          "away_team": "Galatasaray",
+          "venue": "OPAP Arena, Athens",
+          "date": "2026-12-08",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "AS Roma",
+          "away_team": "Sporting CP",
+          "venue": "Olimpico, Roma",
+          "date": "2026-12-08",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "Aston Villa",
+          "away_team": "Paris Saint-Germain",
+          "venue": "Villa Park, Birmingham",
+          "date": "2026-12-08",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "Barcelona",
+          "away_team": "Manchester City",
+          "venue": "Spotify Camp Nou, Barcelona",
+          "date": "2026-12-08",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "Bayern Munich",
+          "away_team": "Slavia Prague",
+          "venue": "Allianz Arena, München",
+          "date": "2026-12-08",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "Manchester United",
+          "away_team": "RB Leipzig",
+          "venue": "Old Trafford, Manchester",
+          "date": "2026-12-08",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "Napoli",
+          "away_team": "Club Brugge",
+          "venue": "Stadio Diego Armando Maradona, Napoli",
+          "date": "2026-12-08",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "Real Betis",
+          "away_team": "Como",
+          "venue": "Estadio La Cartuja, Sevilla",
+          "date": "2026-12-09",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "Slovan Bratislava",
+          "away_team": "Shakhtar Donetsk",
+          "venue": "Národny Futbalovy Stadión, Bratislava",
+          "date": "2026-12-09",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "Arsenal",
+          "away_team": "Real Madrid",
+          "venue": "Emirates Stadium, London",
+          "date": "2026-12-09",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "Borussia Dortmund",
+          "away_team": "Internazionale",
+          "venue": "Signal Iduna Park, Aue",
+          "date": "2026-12-09",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "LASK Linz",
+          "away_team": "Fenerbahce",
+          "venue": "Raiffeisen Arena (Linz), Linz",
+          "date": "2026-12-09",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "Lens",
+          "away_team": "Bodo/Glimt",
+          "venue": "Stade Bollaert-Delelis, Lens",
+          "date": "2026-12-09",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "Liverpool",
+          "away_team": "FC Porto",
+          "venue": "Anfield, Liverpool",
+          "date": "2026-12-09",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "PSV Eindhoven",
+          "away_team": "Atlético Madrid",
+          "venue": "Philips Stadion, Eindhoven",
+          "date": "2026-12-09",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Champions League",
+          "stage": "league-phase",
+          "home_team": "VfB Stuttgart",
+          "away_team": "Lille",
+          "venue": "MHPArena, Stuttgart",
+          "date": "2026-12-09",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "Kairat Almaty",
+          "away_team": "Universitatea Craiova",
+          "venue": "Almaty Ortalyk Stadium, Almaty",
+          "date": "2026-12-10",
+          "time_cet": "16:30",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "F.C. København",
+          "away_team": "FC Lugano",
+          "venue": "Parken Stadium, Copenhagen",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "Getafe",
+          "away_team": "Inter D'Escaldes",
+          "venue": "Estadio Coliseum, Getafe",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "Iberia 1999",
+          "away_team": "Red Star Belgrade",
+          "venue": "Mikheil Meskhi Stadioni, Tbilisi",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "KuPS Kuopio",
+          "away_team": "CSKA Sofia",
+          "venue": "Tammelan Stadion, Tampere",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "Lincoln Red Imps",
+          "away_team": "FC Midtjylland",
+          "venue": "Europa Point Stadium, Gibraltar",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "Riga FC",
+          "away_team": "Atalanta",
+          "venue": "Skonto Stadions, Riga",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "SC Freiburg",
+          "away_team": "Panathinaikos",
+          "venue": "Europa-Park Stadion, Freiburg im Breisgau",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "SK Brann",
+          "away_team": "Braga",
+          "venue": "Brann Stadium, Bergen",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "Trabzonspor",
+          "away_team": "Jablonec",
+          "venue": "Papara Park, Trabzon",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "Anderlecht",
+          "away_team": "TSG Hoffenheim",
+          "venue": "Lotto Park, Brussels",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "Ararat-Armenia",
+          "away_team": "NEC Nijmegen",
+          "venue": "Vazgen Sargsyan Republican Stadium, Yerevan",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "AZ Alkmaar",
+          "away_team": "SK Sturm Graz",
+          "venue": "AFAS Stadion, Alkmaar",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "Hapoel Be'er",
+          "away_team": "Juventus",
+          "venue": "Giulesti Stadium, Bucuresti",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "Jagiellonia Bialystok",
+          "away_team": "Crystal Palace",
+          "venue": "Stadion Miejski Bialystok, Bialystok",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "Marseille",
+          "away_team": "Celta Vigo",
+          "venue": "Stade Vélodrome, Marseille",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "NK Celje",
+          "away_team": "Olympiacos",
+          "venue": "Stadion Z'dezele, Celje",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "Omonia Nicosia",
+          "away_team": "Celtic",
+          "venue": "GSP Stadium, Nicosia",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "Stade Rennais",
+          "away_team": "Dinamo Zagreb",
+          "venue": "Roazhon Park, Rennes",
+          "date": "2026-12-10",
+          "time_cet": "18:45",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "AGF",
+          "away_team": "FC Twente",
+          "venue": "Cepheus Park Randers, Randers",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "Brighton & Hove Albion",
+          "away_team": "AS Monaco",
+          "venue": "American Express Stadium, Falmer",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "Egnatia",
+          "away_team": "Kauno Zalgiris",
+          "venue": "Air Albania Stadium, Tirana",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "FC Thun",
+          "away_team": "KAA Gent",
+          "venue": "Stockhorn Arena, Thun",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "Hajduk Split",
+          "away_team": "FC Nordsjælland",
+          "venue": "Stadion Poljud, Split",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "Heart of Midlothian",
+          "away_team": "Borac Banja Luka",
+          "venue": "Tynecastle Park, Edinburgh",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "Mjällby AIF",
+          "away_team": "Pafos",
+          "venue": "Olympia, Helsingborg",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Conference League",
+          "stage": "league-phase",
+          "home_team": "Sint-Truidense",
+          "away_team": "Ajax Amsterdam",
+          "venue": "Daio Wasabi Stayen Stadium, Sint-Truiden",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "AC Milan",
+          "away_team": "Sunderland",
+          "venue": "San Siro, Milano",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "AFC Bournemouth",
+          "away_team": "Viktoria Plzen",
+          "venue": "Vitality Stadium, Bournemouth",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "Bayer Leverkusen",
+          "away_team": "Besiktas",
+          "venue": "BayArena, Leverkusen",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "Benfica",
+          "away_team": "OFI Crete",
+          "venue": "Estádio da Luz, Lisbon",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "Lech Poznan",
+          "away_team": "Ferencvaros",
+          "venue": "Municipal Stadium-Poznan, Poznan",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "Levski Sofia",
+          "away_team": "Lillestrom",
+          "venue": "Vasil Levski National Stadium, Sofia",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "Lyon",
+          "away_team": "Union St.-Gilloise",
+          "venue": "Groupama Stadium, Lyon",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "RB Salzburg",
+          "away_team": "Sparta Prague",
+          "venue": "Red Bull Arena Salzburg, Salzburg",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "UEFA Europa League",
+          "stage": "league-phase",
+          "home_team": "Real Sociedad",
+          "away_team": "Torreense",
+          "venue": "Reale Arena, San Sebastian",
+          "date": "2026-12-10",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Rugby Union",
+          "competition": "European Rugby Champions Cup",
+          "stage": "202324-european-rugby-champions-cup",
+          "home_team": "Glasgow Warriors",
+          "away_team": "Pau",
+          "venue": "Scotstoun Stadium, Glasgow",
+          "date": "2026-12-11",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Rugby Union",
+          "competition": "European Rugby Champions Cup",
+          "stage": "202324-european-rugby-champions-cup",
+          "home_team": "Stade Francais Paris",
+          "away_team": "Northampton Saints",
+          "venue": "Stade Jean Bouin, Paris",
+          "date": "2026-12-11",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "Premier League",
+          "stage": "2026-27-english-premier-league",
+          "home_team": "Fulham",
+          "away_team": "Brentford",
+          "venue": "Craven Cottage, London",
+          "date": "2026-12-12",
+          "time_cet": "16:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "Premier League",
+          "stage": "2026-27-english-premier-league",
+          "home_team": "Ipswich Town",
+          "away_team": "Newcastle United",
+          "venue": "Portman Road, Ipswich",
+          "date": "2026-12-12",
+          "time_cet": "16:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "Premier League",
+          "stage": "2026-27-english-premier-league",
+          "home_team": "Liverpool",
+          "away_team": "Leeds United",
+          "venue": "Anfield, Liverpool",
+          "date": "2026-12-12",
+          "time_cet": "16:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "Premier League",
+          "stage": "2026-27-english-premier-league",
+          "home_team": "Manchester City",
+          "away_team": "Chelsea",
+          "venue": "Etihad Stadium, Manchester",
+          "date": "2026-12-12",
+          "time_cet": "18:30",
+          "status": "not_started"
+        },
+        {
+          "sport": "Rugby Union",
+          "competition": "European Rugby Champions Cup",
+          "stage": "202324-european-rugby-champions-cup",
+          "home_team": "Lions",
+          "away_team": "Stade Toulousain",
+          "venue": "Ellis Park, Johannesburg",
+          "date": "2026-12-12",
+          "time_cet": "14:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Rugby Union",
+          "competition": "European Rugby Champions Cup",
+          "stage": "202324-european-rugby-champions-cup",
+          "home_team": "Leicester Tigers",
+          "away_team": "Clermont Auvergne",
+          "venue": "Mattioli Woods Welford Road Stadium, Leicester",
+          "date": "2026-12-12",
+          "time_cet": "16:15",
+          "status": "not_started"
+        },
+        {
+          "sport": "Rugby Union",
+          "competition": "European Rugby Champions Cup",
+          "stage": "202324-european-rugby-champions-cup",
+          "home_team": "Montpellier Herault",
+          "away_team": "Bulls",
+          "venue": "Septeo Stadium, Montpellier",
+          "date": "2026-12-12",
+          "time_cet": "16:15",
+          "status": "not_started"
+        },
+        {
+          "sport": "Rugby Union",
+          "competition": "European Rugby Champions Cup",
+          "stage": "202324-european-rugby-champions-cup",
+          "home_team": "Leinster",
+          "away_team": "Sale Sharks",
+          "venue": "Laya Arena, Dublin",
+          "date": "2026-12-12",
+          "time_cet": "18:30",
+          "status": "not_started"
+        },
+        {
+          "sport": "Rugby Union",
+          "competition": "European Rugby Champions Cup",
+          "stage": "202324-european-rugby-champions-cup",
+          "home_team": "Saracens",
+          "away_team": "La Rochelle",
+          "venue": "StoneX Stadium, London",
+          "date": "2026-12-12",
+          "time_cet": "18:30",
+          "status": "not_started"
+        },
+        {
+          "sport": "Rugby Union",
+          "competition": "European Rugby Champions Cup",
+          "stage": "202324-european-rugby-champions-cup",
+          "home_team": "Bristol Rugby",
+          "away_team": "Munster",
+          "venue": "Ashton Gate, Bristol",
+          "date": "2026-12-12",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Rugby Union",
+          "competition": "European Rugby Champions Cup",
+          "stage": "202324-european-rugby-champions-cup",
+          "home_team": "Cardiff Blues",
+          "away_team": "Bath Rugby",
+          "venue": "Cardiff Arms Park, Cardiff",
+          "date": "2026-12-12",
+          "time_cet": "21:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "Premier League",
+          "stage": "2026-27-english-premier-league",
+          "home_team": "Arsenal",
+          "away_team": "AFC Bournemouth",
+          "venue": "Emirates Stadium, London",
+          "date": "2026-12-13",
+          "time_cet": "15:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "Premier League",
+          "stage": "2026-27-english-premier-league",
+          "home_team": "Brighton & Hove Albion",
+          "away_team": "Everton",
+          "venue": "American Express Stadium, Falmer",
+          "date": "2026-12-13",
+          "time_cet": "15:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "Premier League",
+          "stage": "2026-27-english-premier-league",
+          "home_team": "Sunderland",
+          "away_team": "Nottingham Forest",
+          "venue": "Stadium of Light, Sunderland",
+          "date": "2026-12-13",
+          "time_cet": "15:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "Premier League",
+          "stage": "2026-27-english-premier-league",
+          "home_team": "Coventry City",
+          "away_team": "Aston Villa",
+          "venue": "Coventry Building Society Arena, Coventry",
+          "date": "2026-12-13",
+          "time_cet": "17:30",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "Premier League",
+          "stage": "2026-27-english-premier-league",
+          "home_team": "Crystal Palace",
+          "away_team": "Manchester United",
+          "venue": "Selhurst Park, London",
+          "date": "2026-12-13",
+          "time_cet": "20:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Rugby Union",
+          "competition": "European Rugby Champions Cup",
+          "stage": "202324-european-rugby-champions-cup",
+          "home_team": "Exeter Chiefs",
+          "away_team": "Connacht",
+          "venue": "Sandy Park, Exeter",
+          "date": "2026-12-13",
+          "time_cet": "14:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Rugby Union",
+          "competition": "European Rugby Champions Cup",
+          "stage": "202324-european-rugby-champions-cup",
+          "home_team": "Bordeaux Begles",
+          "away_team": "Stormers",
+          "venue": "Stade Chaban-Delmas, Bordeaux",
+          "date": "2026-12-13",
+          "time_cet": "16:15",
+          "status": "not_started"
+        },
+        {
+          "sport": "Rugby Union",
+          "competition": "European Rugby Champions Cup",
+          "stage": "202324-european-rugby-champions-cup",
+          "home_team": "Racing 92",
+          "away_team": "Gloucester Rugby",
+          "venue": "Paris La Defense Arena, Nanterre",
+          "date": "2026-12-13",
+          "time_cet": "18:30",
+          "status": "not_started"
+        }
+      ],
+      "inactive_or_filtered_competitions": [
+        {
+          "competition": "GAA (Inter-County & Club)",
+          "reason": "Official GAA eCal feed active; no fixtures scheduled in this date/time window."
+        }
+      ]
+    };
+
+    function mapRawEventToPosterItem(ev, index) {
+      return {
+        id: `ev-${index + 1}`,
+        page: 1,
+        sport: ev.sport,
+        competition:
+          ev.sport === 'GAA' && ev.stage
+            ? `${ev.competition} — ${ev.stage}`
+            : (ev.sport === 'Rugby Union' && ev.stage && !/^[a-z0-9-]+$/.test(ev.stage) && ev.stage !== 'Fixture' && ev.stage !== 'Matchday'
+              ? `${ev.competition} — ${ev.stage}`
+              : ev.competition),
+        badgeType: getBadgeTypeForSport(ev.sport, ev.competition),
+        dateSort: ev.date,
+        dateDisplay: formatPosterDate(ev.date),
+        time: ev.time_cet,
+        title:
+          ev.home_team && ev.away_team
+            ? `${ev.home_team} vs ${ev.away_team}`
+            : `${ev.competition} — ${ev.stage}`,
+        venue: ev.venue,
+        stage: ev.stage,
+        status: ev.status,
+        checked: false
+      };
+    }
+
+    let INITIAL_EVENTS = SCHEDULE_DATA.events.map(mapRawEventToPosterItem);
+
+    let events = JSON.parse(JSON.stringify(INITIAL_EVENTS));
+    let customNotes = [];
+
+    function toLocalISOString(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDateDDMMYYYY(isoDate) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate || '')) return '';
+      const [y, m, d] = isoDate.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function applyWeekStartISO(mondayISO) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(mondayISO || '')) return;
+      const [y, m, d] = mondayISO.split('-').map(Number);
+      WEEK_START_DATE = new Date(y, m - 1, d);
+      const pickerEl = document.getElementById('toolbarWeekDate');
+      const displayEl = document.getElementById('toolbarWeekDisplay');
+      const addDateEl = document.getElementById('newDate');
+      if (pickerEl) pickerEl.value = mondayISO;
+      if (displayEl) displayEl.textContent = formatDateDDMMYYYY(mondayISO);
+      if (addDateEl) addDateEl.value = mondayISO;
+    }
+
+    // Restore embedded state if opened from an exported .html file
+    const savedStateEl = document.getElementById('savedScheduleState');
+    if (savedStateEl && savedStateEl.textContent.trim()) {
+      try {
+        const parsed = JSON.parse(savedStateEl.textContent);
+        if (parsed.weekStartISO) applyWeekStartISO(parsed.weekStartISO);
+        if (Array.isArray(parsed.events)) events = parsed.events;
+        if (Array.isArray(parsed.customNotes)) customNotes = parsed.customNotes;
+      } catch (e) {
+        console.warn('Could not parse embedded schedule state:', e);
+      }
+    }
+
+    const DRIVE_COMPETITION_LOGOS = {
+      'premier-league': {
+        localUrl: 'assets/images/premier_league.webp',
+        url: 'https://lh3.googleusercontent.com/d/1iFpk0coXcDWGk-2HmJmFoVTWaL3iYZgI',
+        alt: 'Premier League'
+      },
+      'ucl': {
+        localUrl: 'assets/images/uefa_champions_league.webp',
+        url: 'https://lh3.googleusercontent.com/d/1n7n8nVOfY-GXhXw6LFDyjhqgS-98Bjaq',
+        alt: 'UEFA Champions League'
+      },
+      'uel': {
+        localUrl: 'assets/images/uefa_europa_league.webp',
+        url: 'https://lh3.googleusercontent.com/d/1EWRWSi0MSyfk6hP57UfB1-NhuDfPoPcx',
+        alt: 'UEFA Europa League'
+      },
+      'uecl': {
+        localUrl: 'assets/images/uefa_conference_league.webp',
+        url: 'https://lh3.googleusercontent.com/d/1a63WPGzFB4SEh1zz1LFJcZilagk2SgAF',
+        alt: 'UEFA Conference League'
+      },
+      'scottish-premiership': {
+        localUrl: 'assets/images/scottish_premier_league.webp',
+        url: 'https://lh3.googleusercontent.com/d/12aykUAPF93Fiyved-kYL6_EK3qwopu3n',
+        alt: 'Scottish Premiership'
+      },
+      'nations-league': {
+        localUrl: 'assets/images/uefa_nations_league.webp',
+        url: 'https://lh3.googleusercontent.com/d/139YSIzxtiU8UVqcdHJmZLRURgIEGPakw',
+        alt: 'UEFA Nations League'
+      },
+      'fa-cup': {
+        localUrl: 'assets/images/fa_cup.webp',
+        alt: 'FA Cup'
+      },
+      'carabao-cup': {
+        localUrl: 'assets/images/league_cup_carabao.webp',
+        alt: 'EFL Carabao Cup'
+      },
+      'efl-championship': {
+        localUrl: 'assets/images/efl_championship.webp',
+        alt: 'EFL Championship'
+      },
+      'six-nations': {
+        localUrl: 'assets/images/6_nations.webp',
+        url: 'https://lh3.googleusercontent.com/d/1_r9Knrrcq3DMm9PzFeVBl31PwSaX9TdK',
+        alt: 'Six Nations Rugby'
+      },
+      'rugby-champions-cup': {
+        localUrl: 'assets/images/rugby_champions_cup.webp',
+        url: 'https://lh3.googleusercontent.com/d/1upl9MPk_0Bsh-E_haAGPjrsJBpXA1AfY',
+        alt: 'European Rugby Champions Cup'
+      },
+      'urc': {
+        localUrl: 'assets/images/united_rugby_championship.webp',
+        url: 'https://lh3.googleusercontent.com/d/11uhUSb4kf66yUTiiGN_eOsIZsxHfgYDY',
+        alt: 'United Rugby Championship'
+      },
+      'rugby-intl': {
+        localUrl: 'assets/images/World%20Rugby%20Nations%20Championship.webp',
+        alt: 'World Rugby Nations Championship'
+      },
+      'pga-tour': {
+        localUrl: 'assets/images/pga_tour_logo.webp',
+        alt: 'PGA Tour'
+      },
+      'dp-world-tour': {
+        localUrl: 'assets/images/dp_world_tour.webp',
+        alt: 'DP World Tour'
+      },
+      'pga-championship': {
+        localUrl: 'assets/images/pga_championship.webp',
+        alt: 'PGA Championship'
+      },
+      'golf-usopen': {
+        localUrl: 'assets/images/us_open_golf_logo.webp',
+        alt: 'U.S. Open Golf'
+      },
+      'golf-masters': {
+        localUrl: 'assets/images/golf_masters.webp',
+        url: 'https://lh3.googleusercontent.com/d/1gscNt48Ao372hQaU7VmBGZpuvEo1jU0c',
+        alt: 'The Masters'
+      },
+      'golf-theopen': {
+        localUrl: 'assets/images/golf_theopen.webp',
+        url: 'https://lh3.googleusercontent.com/d/1tRyPp31ehatAeMhyQ1ASn5wfiJpD_EHS',
+        alt: 'The Open Championship'
+      },
+      'gaa': {
+        localUrl: 'assets/images/gaa.webp',
+        url: 'https://lh3.googleusercontent.com/d/19D5kgWD9m8CGpK-C-WwvM90QFY0bRsgP',
+        alt: 'GAA'
+      },
+      'f1': {
+        localUrl: 'assets/images/f1.webp',
+        url: 'https://lh3.googleusercontent.com/d/15vmMNAwfo8A2nrXFE-6RZBs5V4U2rkJE',
+        alt: 'Formula One'
+      },
+      'cheltenham': {
+        localUrl: 'assets/images/cheltenham-festival.webp',
+        alt: 'Cheltenham Festival'
+      },
+      'punchestown': {
+        localUrl: 'assets/images/punchestown.webp',
+        alt: 'Punchestown Festival'
+      }
+    };
+
+    /**
+     * Inline SVG competition crests (fallback if offline or Drive cross-origin is blocked)
+     */
+    function getCompetitionFallbackSVG(badgeType) {
+      if (badgeType === 'premier-league') {
+        return `
+          <svg width="36" height="36" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" fill="#38003C"/>
+            <path d="M11 25L9 14l6 4.5L20 12l5 6.5L31 14l-2 11H11zm1.5 2.5h15V30h-15v-2.5z" fill="#FFFFFF"/>
+          </svg>
+        `;
+      }
+      if (badgeType === 'ucl') {
+        return `
+          <svg width="36" height="36" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" fill="#0E1E5B"/>
+            <text x="20" y="24" text-anchor="middle" fill="#FFFFFF" font-family="Raleway, Arial, sans-serif" font-weight="800" font-size="11">UCL</text>
+          </svg>
+        `;
+      }
+      if (badgeType === 'uel') {
+        return `
+          <svg width="36" height="36" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" fill="#F37021"/>
+            <text x="20" y="24" text-anchor="middle" fill="#FFFFFF" font-family="Raleway, Arial, sans-serif" font-weight="800" font-size="11">UEL</text>
+          </svg>
+        `;
+      }
+      if (badgeType === 'uecl') {
+        return `
+          <svg width="36" height="36" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" fill="#00BE14"/>
+            <text x="20" y="24" text-anchor="middle" fill="#FFFFFF" font-family="Raleway, Arial, sans-serif" font-weight="800" font-size="10">UECL</text>
+          </svg>
+        `;
+      }
+      if (badgeType === 'pga-tour') {
+        return `
+          <svg width="44" height="32" viewBox="0 0 48 34" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="44" height="30" rx="5" fill="#002F6C"/>
+            <text x="24" y="17" text-anchor="middle" fill="#FFFFFF" font-family="Raleway, Arial, sans-serif" font-weight="800" font-size="11" letter-spacing="0.8">PGA</text>
+            <text x="24" y="26" text-anchor="middle" fill="#93C5FD" font-family="Raleway, Arial, sans-serif" font-weight="700" font-size="7" letter-spacing="1.5">TOUR</text>
+          </svg>
+        `;
+      }
+      if (badgeType === 'rugby-intl') {
+        return `
+          <svg width="36" height="36" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" fill="#1E3A5F"/>
+            <ellipse cx="20" cy="20" rx="11" ry="6.5" transform="rotate(-35 20 20)" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+            <line x1="16.5" y1="22.5" x2="23.5" y2="17.5" stroke="#FFFFFF" stroke-width="2"/>
+          </svg>
+        `;
+      }
+      if (badgeType === 'f1') {
+        return `
+          <svg width="44" height="32" viewBox="0 0 48 34" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="44" height="30" rx="5" fill="#E10600"/>
+            <text x="24" y="22" text-anchor="middle" fill="#FFFFFF" font-family="Raleway, Arial, sans-serif" font-weight="800" font-size="15">F1</text>
+          </svg>
+        `;
+      }
+      if (badgeType === 'darts') {
+        return `
+          <svg width="36" height="36" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="18" fill="#111827"/>
+            <circle cx="20" cy="20" r="12" fill="none" stroke="#EF4444" stroke-width="3"/>
+            <circle cx="20" cy="20" r="4" fill="#10B981"/>
+          </svg>
+        `;
+      }
+      if (badgeType === 'gaa') {
+        return `
+          <svg width="44" height="32" viewBox="0 0 48 34" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="44" height="30" rx="5" fill="#15803D"/>
+            <text x="24" y="22" text-anchor="middle" fill="#FFFFFF" font-family="Raleway, Arial, sans-serif" font-weight="800" font-size="12">GAA</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg width="36" height="36" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" fill="#3B9CA4"/>
+          <circle cx="20" cy="20" r="7" fill="#FFFFFF"/>
+        </svg>
+      `;
+    }
+
+    function handleLogoError(imgEl, badgeType) {
+      const entry = DRIVE_COMPETITION_LOGOS[badgeType];
+      if (entry && entry.url && !imgEl.dataset.triedDrive) {
+        imgEl.dataset.triedDrive = '1';
+        imgEl.crossOrigin = 'anonymous';
+        imgEl.src = entry.url;
+        return;
+      }
+      imgEl.onerror = null;
+      if (imgEl.parentElement) {
+        imgEl.parentElement.innerHTML = getCompetitionFallbackSVG(badgeType);
+      }
+    }
+
+    function getCompetitionLogoHTML(badgeType) {
+      const logoEntry = DRIVE_COMPETITION_LOGOS[badgeType];
+      if (logoEntry) {
+        const primarySrc = logoEntry.localUrl || logoEntry.url;
+        return `
+          <img
+            src="${primarySrc}"
+            onerror="handleLogoError(this, '${badgeType}')"
+            alt="${logoEntry.alt}"
+          />
+        `;
+      }
+      return getCompetitionFallbackSVG(badgeType);
+    }
+
+    function getSportRank(sportName = '') {
+      const s = String(sportName).toLowerCase();
+      if (s.includes('football') || s.includes('soccer')) return 1;
+      if (s.includes('gaa') || s.includes('hurling') || s.includes('gaelic')) return 2;
+      if (s.includes('rugby')) return 3;
+      if (s.includes('golf')) return 4;
+      if (s.includes('darts')) return 5;
+      if (s.includes('formula') || s === 'f1') return 6;
+      return 999;
+    }
+
+    /**
+     * Filter strictly to 11:30 - 23:59 CET and sort by Sport -> Date -> Time
+     */
+    function getSortedFilteredEvents() {
+      return events
+        .filter(ev => ev.time >= '11:30' && ev.time <= '23:59')
+        .sort((a, b) => {
+          const rankA = getSportRank(a.sport);
+          const rankB = getSportRank(b.sport);
+          if (rankA !== rankB) return rankA - rankB;
+          const sportCmp = a.sport.localeCompare(b.sport);
+          if (sportCmp !== 0) return sportCmp;
+          const dateCmp = a.dateSort.localeCompare(b.dateSort);
+          if (dateCmp !== 0) return dateCmp;
+          return a.time.localeCompare(b.time);
+        });
+    }
+
+    /**
+     * Escape HTML special characters before injecting text or attributes into DOM templates
+     */
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Render the exact poster pages with your Raleway styling + interactive checkboxes & delete controls
+     */
+    function renderPoster() {
+      const wrapper = document.getElementById('posterPagesWrapper');
+      const emptyState = document.getElementById('emptyState');
+      const sorted = getSortedFilteredEvents();
+
+      updateCounters();
+
+      if (sorted.length === 0 && customNotes.length === 0) {
+        wrapper.innerHTML = '';
+        emptyState.classList.add('show');
+        return;
+      }
+
+      emptyState.classList.remove('show');
+
+      // Group into Poster Pages (Page 1, Page 2, etc.)
+      const pagesSet = new Set([
+        ...sorted.map(ev => String(ev.page)),
+        ...customNotes.map(n => String(n.page))
+      ]);
+      const pageNumbers = Array.from(pagesSet).sort((a, b) => Number(a) - Number(b));
+
+      const pagesMap = sorted.reduce((acc, ev) => {
+        if (!acc[ev.page]) acc[ev.page] = [];
+        acc[ev.page].push(ev);
+        return acc;
+      }, {});
+
+      let html = '';
+
+      pageNumbers.forEach(pageNum => {
+        const pageEvents = pagesMap[pageNum] || [];
+        const pageNotes = customNotes.filter(n => String(n.page) === String(pageNum));
+        const pageCheckedCount =
+          pageEvents.filter(e => e.checked).length +
+          pageNotes.filter(n => n.checked).length;
+        const pageAllUnchecked = pageCheckedCount === 0 ? 'all-unchecked' : '';
+
+        // Group by Sport within the page
+        const sportsMap = pageEvents.reduce((acc, ev) => {
+          if (!acc[ev.sport]) acc[ev.sport] = [];
+          acc[ev.sport].push(ev);
+          return acc;
+        }, {});
+
+        html += `
+          <div class="poster-page ${pageAllUnchecked}">
+            <header class="poster-header">
+              <img
+                src="${NELLY_MCS_LOGO_LOCAL_URL}"
+                onerror="if(!this.dataset.triedDrive){this.dataset.triedDrive='1';this.crossOrigin='anonymous';this.src=NELLY_MCS_LOGO_DRIVE_URL;}else{this.onerror=null;this.src=NELLY_MCS_LOGO_FALLBACK;}"
+                alt="Nelly Mc's Marbella"
+                class="brand-logo"
+              >
+              <h1 class="week-banner">${escapeHtml(getWeekBannerText())}</h1>
+              <p class="helper-subtext no-export">Local Madrid Time (CET) &middot; Tick any fixture to include in PDF/Print</p>
+            </header>
+
+            <main class="schedule-content">
+        `;
+
+        const sortedSportNames = Object.keys(sportsMap).sort((a, b) => {
+          const rankA = getSportRank(a);
+          const rankB = getSportRank(b);
+          if (rankA !== rankB) return rankA - rankB;
+          return a.localeCompare(b);
+        });
+
+        sortedSportNames.forEach((sportName, sportIndex) => {
+          const sportEvents = sportsMap[sportName];
+          const sportCheckedCount = sportEvents.filter(e => e.checked).length;
+          const sportAllUnchecked = sportCheckedCount === 0 ? 'all-unchecked' : '';
+          const topMarginClass = sportIndex > 0 ? 'mt-large' : '';
+
+          // Group by Day within each Sport
+          const daysMap = sportEvents.reduce((acc, ev) => {
+            if (!acc[ev.dateDisplay]) acc[ev.dateDisplay] = [];
+            acc[ev.dateDisplay].push(ev);
+            return acc;
+          }, {});
+
+          html += `
+            <div class="sport-block ${sportAllUnchecked}">
+              <div class="sport-category ${topMarginClass}">
+                <h2>${escapeHtml(sportName)}</h2>
+              </div>
+          `;
+
+          Object.keys(daysMap).forEach(dayTitle => {
+            const dayEvents = daysMap[dayTitle];
+            const dayCheckedCount = dayEvents.filter(e => e.checked).length;
+            const dayAllUnchecked = dayCheckedCount === 0 ? 'all-unchecked' : '';
+
+            html += `
+              <section class="day-group ${dayAllUnchecked}">
+                <h3 class="day-title">${escapeHtml(dayTitle)}</h3>
+            `;
+
+            dayEvents.forEach(ev => {
+              const safeId = escapeHtml(ev.id);
+              const safeTitle = escapeHtml(ev.title);
+              const safeComp = escapeHtml(ev.competition);
+              const safeTime = escapeHtml(ev.time);
+              html += `
+                <div class="match-row ${ev.checked ? '' : 'is-unchecked'}" data-id="${safeId}">
+                  <div class="row-left">
+                    <input
+                      type="checkbox"
+                      id="chk-${safeId}"
+                      class="event-checkbox no-export"
+                      ${ev.checked ? 'checked' : ''}
+                      onchange="toggleEvent('${safeId}')"
+                      aria-label="Include ${safeTitle}"
+                    />
+                    <label for="chk-${safeId}" class="fixture-info">
+                      <div class="competition-logo">
+                        ${getCompetitionLogoHTML(ev.badgeType)}
+                      </div>
+                      <span class="teams">${safeTitle}</span>
+                      <span class="competition-badge">(${safeComp})</span>
+                    </label>
+                  </div>
+
+                  <div class="row-right">
+                    <div class="kickoff-time">${safeTime}</div>
+                    <button
+                      type="button"
+                      class="edit-row-btn no-export"
+                      onclick="openEditEventModal('${safeId}')"
+                      title="Edit fixture"
+                      aria-label="Edit ${safeTitle}"
+                    >
+                      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      class="delete-row-btn no-export"
+                      onclick="deleteSingleEvent('${safeId}')"
+                      title="Delete fixture"
+                      aria-label="Delete ${safeTitle}"
+                    >&times;</button>
+                  </div>
+                </div>
+              `;
+            });
+
+            html += `
+              </section>
+            `;
+          });
+
+          html += `
+            </div>
+          `;
+        });
+
+        // Render any additional custom text notes on this poster page
+        if (pageNotes.length > 0) {
+          const notesCheckedCount = pageNotes.filter(n => n.checked).length;
+          const notesAllUnchecked = notesCheckedCount === 0 ? 'all-unchecked' : '';
+          html += `<div class="custom-notes-section ${notesAllUnchecked}">`;
+          pageNotes.forEach(note => {
+            const safeNoteId = escapeHtml(note.id);
+            const safeNoteText = escapeHtml(note.text);
+            html += `
+              <div class="custom-note-row ${note.checked ? '' : 'is-unchecked'}">
+                <div class="row-left">
+                  <input
+                    type="checkbox"
+                    id="note-${safeNoteId}"
+                    class="event-checkbox no-export"
+                    ${note.checked ? 'checked' : ''}
+                    onchange="toggleNote('${safeNoteId}')"
+                    aria-label="Include note"
+                  />
+                  <label for="note-${safeNoteId}" class="note-text">${safeNoteText}</label>
+                </div>
+                <button
+                  type="button"
+                  class="delete-row-btn no-export"
+                  onclick="deleteSingleNote('${safeNoteId}')"
+                  title="Delete text"
+                  aria-label="Delete text"
+                >&times;</button>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        html += `
+            </main>
+          </div>
+        `;
+      });
+
+      wrapper.innerHTML = html;
+    }
+
+    function updateCounters() {
+      const unchecked =
+        events.filter(e => !e.checked).length +
+        customNotes.filter(n => !n.checked).length;
+      document.getElementById('uncheckedCount').textContent = unchecked;
+    }
+
+    function handleAddSelect(val) {
+      if (!val) return;
+      const panel = document.getElementById('addPanel');
+      const eventSec = document.getElementById('addEventSection');
+      const noteSec = document.getElementById('addNoteSection');
+      if (val === 'event') {
+        if (eventSec) eventSec.classList.add('open');
+        if (noteSec) noteSec.classList.remove('open');
+        if (panel) panel.classList.add('open');
+        setTimeout(() => { document.getElementById('newTitle')?.focus(); }, 100);
+      } else if (val === 'note') {
+        if (noteSec) noteSec.classList.add('open');
+        if (eventSec) eventSec.classList.remove('open');
+        if (panel) panel.classList.add('open');
+        setTimeout(() => { document.getElementById('newNoteText')?.focus(); }, 100);
+      }
+      const sel = document.getElementById('addDropdownSelect');
+      if (sel) sel.value = '';
+    }
+
+    function toggleDrawerSection(section) {
+      const panel = document.getElementById('addPanel');
+      const eventSec = document.getElementById('addEventSection');
+      const noteSec = document.getElementById('addNoteSection');
+
+      if (section === 'event' && eventSec) {
+        eventSec.classList.toggle('open');
+      } else if (section === 'note' && noteSec) {
+        noteSec.classList.toggle('open');
+      }
+
+      const anyOpen = Boolean(
+        (eventSec && eventSec.classList.contains('open')) ||
+        (noteSec && noteSec.classList.contains('open'))
+      );
+      if (panel) panel.classList.toggle('open', anyOpen);
+    }
+
+    function openWeekDatePicker() {
+      const pickerEl = document.getElementById('toolbarWeekDate');
+      if (pickerEl && typeof pickerEl.showPicker === 'function') {
+        try { pickerEl.showPicker(); } catch (_) { }
+      }
+    }
+
+    function handleSportSelectChange() {
+      const sportSelect = document.getElementById('newSport');
+      const customField = document.getElementById('customSportField');
+      if (!sportSelect || !customField) return;
+      if (sportSelect.value === 'Custom') {
+        customField.style.display = 'block';
+        const customInput = document.getElementById('newCustomSport');
+        if (customInput) customInput.focus();
+      } else {
+        customField.style.display = 'none';
+      }
+    }
+
+    function openHelpModal() {
+      const modal = document.getElementById('helpModal');
+      if (modal) modal.classList.add('show');
+    }
+
+    function closeHelpModal() {
+      const modal = document.getElementById('helpModal');
+      if (modal) modal.classList.remove('show');
+    }
+
+    // Undo Stack Management (Up to 30 history states)
+    const undoStack = [];
+    const MAX_UNDO = 30;
+
+    function pushUndoState() {
+      undoStack.push({
+        events: JSON.parse(JSON.stringify(events)),
+        customNotes: JSON.parse(JSON.stringify(customNotes))
+      });
+      if (undoStack.length > MAX_UNDO) undoStack.shift();
+      updateUndoButton();
+    }
+
+    function undoLastAction() {
+      if (undoStack.length === 0) return;
+      const previous = undoStack.pop();
+      events = previous.events;
+      customNotes = previous.customNotes;
+      renderPoster();
+      updateUndoButton();
+      showToast('Action undone.', 'info');
+    }
+
+    function updateUndoButton() {
+      const btn = document.getElementById('undoBtn');
+      if (!btn) return;
+      const canUndo = undoStack.length > 0;
+      btn.disabled = !canUndo;
+      btn.style.opacity = canUndo ? '1' : '0.45';
+      btn.style.cursor = canUndo ? 'pointer' : 'not-allowed';
+    }
+
+    window.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) {
+          return;
+        }
+        e.preventDefault();
+        undoLastAction();
+      }
+      if (e.key === 'Escape') {
+        closeHelpModal();
+        closeEditEventModal();
+      }
+    });
+
+    function toggleCustomPageInput(selectId, wrapId) {
+      const sel = document.getElementById(selectId);
+      const wrap = document.getElementById(wrapId);
+      if (!sel || !wrap) return;
+      wrap.style.display = sel.value === 'custom' ? 'flex' : 'none';
+    }
+
+    function resolveSelectedPage(selectId, customInputId) {
+      const sel = document.getElementById(selectId);
+      if (!sel) return 1;
+      if (sel.value === 'custom') {
+        const customInput = document.getElementById(customInputId);
+        const val = parseInt(customInput ? customInput.value : '3', 10);
+        return Number.isFinite(val) && val >= 1 ? val : 1;
+      }
+      return Number(sel.value) || 1;
+    }
+
+    function openEditEventModal(id) {
+      const ev = events.find(item => item.id === id);
+      if (!ev) return;
+      document.getElementById('editEventId').value = ev.id;
+      document.getElementById('editEventTitle').value = ev.title || '';
+      document.getElementById('editEventCompetition').value = ev.competition || '';
+      document.getElementById('editEventSport').value = ev.sport || 'Football';
+      document.getElementById('editEventDate').value = ev.dateSort || '';
+      document.getElementById('editEventTime').value = ev.time || '20:00';
+      document.getElementById('editEventPage').value = ev.page || 1;
+      document.getElementById('editEventModal').classList.add('show');
+    }
+
+    function closeEditEventModal() {
+      const modal = document.getElementById('editEventModal');
+      if (modal) modal.classList.remove('show');
+    }
+
+    function saveEditedEvent() {
+      const id = document.getElementById('editEventId').value;
+      const ev = events.find(item => item.id === id);
+      if (!ev) return;
+
+      const title = document.getElementById('editEventTitle').value.trim();
+      const competition = document.getElementById('editEventCompetition').value.trim();
+      const sport = document.getElementById('editEventSport').value.trim() || ev.sport;
+      const dateSort = document.getElementById('editEventDate').value;
+      const time = document.getElementById('editEventTime').value;
+      const page = Math.max(1, parseInt(document.getElementById('editEventPage').value, 10) || 1);
+
+      if (!title) {
+        showToast('Please enter a match or event title.', 'error');
+        return;
+      }
+      if (!dateSort || !time) {
+        showToast('Please provide both a date and time.', 'error');
+        return;
+      }
+      if (time < '11:30' || time > '23:59') {
+        showToast('Time must be between 11:30 and 23:59 Madrid time.', 'error');
+        return;
+      }
+
+      pushUndoState();
+      ev.title = title;
+      ev.competition = competition || sport;
+      ev.sport = sport;
+      ev.badgeType = getBadgeTypeForSport(ev.sport, ev.competition);
+      ev.dateSort = dateSort;
+      ev.dateDisplay = formatPosterDate(dateSort);
+      ev.time = time;
+      ev.page = page;
+
+      closeEditEventModal();
+      renderPoster();
+      showToast(`Updated "${ev.title}".`, 'success');
+    }
+
+    function addManualEvent() {
+      let sport = document.getElementById('newSport').value.trim();
+      if (sport === 'Custom') {
+        const customInput = document.getElementById('newCustomSport');
+        const customVal = customInput ? customInput.value.trim() : '';
+        if (!customVal) {
+          showToast('Please enter a name for the custom sport.', 'error');
+          return;
+        }
+        sport = customVal;
+      }
+      const competition = document.getElementById('newCompetition').value.trim() || sport;
+      const dateSort = document.getElementById('newDate').value;
+      const time = document.getElementById('newTime').value;
+      const title = document.getElementById('newTitle').value.trim();
+      const page = resolveSelectedPage('newEventPage', 'newEventCustomPage');
+
+      if (!title) {
+        showToast('Please enter a match or event title.', 'error');
+        return;
+      }
+      if (!dateSort || !time) {
+        showToast('Please select both a date and kickoff time.', 'error');
+        return;
+      }
+      if (time < '11:30' || time > '23:59') {
+        showToast('Time must be between 11:30 and 23:59 Madrid time.', 'error');
+        return;
+      }
+
+      pushUndoState();
+
+      events.push({
+        id: 'custom-ev-' + Date.now(),
+        page,
+        sport,
+        competition,
+        badgeType: getBadgeTypeForSport(sport, competition),
+        dateSort,
+        dateDisplay: formatPosterDate(dateSort),
+        time,
+        title,
+        checked: true
+      });
+
+      document.getElementById('newTitle').value = '';
+      const customSportInput = document.getElementById('newCustomSport');
+      if (customSportInput) customSportInput.value = '';
+      renderPoster();
+      showToast(`Added "${title}" (${time}) to Page ${page}.`, 'success');
+    }
+
+    function addCustomText() {
+      const text = document.getElementById('newNoteText').value.trim();
+      const page = resolveSelectedPage('newNotePage', 'newNoteCustomPage');
+
+      if (!text) {
+        showToast('Please enter some text before adding.', 'error');
+        return;
+      }
+
+      pushUndoState();
+
+      customNotes.push({
+        id: 'custom-note-' + Date.now(),
+        page,
+        text,
+        checked: true
+      });
+
+      document.getElementById('newNoteText').value = '';
+      renderPoster();
+      showToast(`Added text note to Page ${page}.`, 'success');
+    }
+
+    function toggleNote(id) {
+      const target = customNotes.find(n => n.id === id);
+      if (target) {
+        pushUndoState();
+        target.checked = !target.checked;
+        renderPoster();
+      }
+    }
+
+    function deleteSingleNote(id) {
+      pushUndoState();
+      customNotes = customNotes.filter(n => n.id !== id);
+      renderPoster();
+    }
+
+    function toggleEvent(id) {
+      const target = events.find(e => e.id === id);
+      if (target) {
+        pushUndoState();
+        target.checked = !target.checked;
+        renderPoster();
+      }
+    }
+
+    function selectAllEvents() {
+      pushUndoState();
+      events.forEach(e => (e.checked = true));
+      customNotes.forEach(n => (n.checked = true));
+      renderPoster();
+      showToast('All fixtures and notes selected.', 'info');
+    }
+
+    function deleteUncheckedEvents() {
+      const before = events.length + customNotes.length;
+      pushUndoState();
+      events = events.filter(e => e.checked);
+      customNotes = customNotes.filter(n => n.checked);
+      const removed = before - (events.length + customNotes.length);
+      renderPoster();
+      if (removed > 0) {
+        showToast(`Deleted ${removed} unchecked item${removed === 1 ? '' : 's'}.`, 'info');
+      } else {
+        showToast('No unchecked items to delete.', 'info');
+      }
+    }
+
+    function deleteSingleEvent(id) {
+      pushUndoState();
+      events = events.filter(e => e.id !== id);
+      renderPoster();
+    }
+
+    function resetAllEvents() {
+      pushUndoState();
+      events = JSON.parse(JSON.stringify(INITIAL_EVENTS));
+      customNotes = [];
+      renderPoster();
+      showToast(`Schedule reset to all ${INITIAL_EVENTS.length} weekly fixtures.`, 'info');
+    }
+
+    function showToast(msg, type = 'info') {
+      const toast = document.getElementById('statusToast');
+      toast.textContent = msg;
+      toast.className = `status-toast no-export show ${type}`;
+    }
+
+    const MAX_PDF_PAGES = 2;
+
+      let repackedForExport = false;
+
+    function clearAutoFormatClasses() {
+      if (repackedForExport) {
+        repackedForExport = false;
+        renderPoster();
+        return;
+      }
+      document.querySelectorAll('#posterPagesWrapper .poster-page').forEach(pageEl => {
+        pageEl.classList.remove(
+          'auto-format-medium',
+          'auto-format-compact',
+          'auto-format-ultra',
+          'pdf-export-mode'
+        );
+        pageEl.style.zoom = '';
+      });
+    }
+
+    function applyAutoFormatClasses() {
+      // Capture any already-loaded logo src BEFORE renderPoster() replaces the DOM
+      const preExistingLogo = document.querySelector('#posterPagesWrapper .brand-logo');
+      const resolvedLogoSrc =
+        preExistingLogo && preExistingLogo.complete && preExistingLogo.naturalWidth > 0
+          ? preExistingLogo.currentSrc || preExistingLogo.src
+          : NELLY_MCS_LOGO_FALLBACK;
+
+      // First render fresh so sport blocks are in canonical getSportRank() order
+      repackedForExport = false;
+      renderPoster();
+
+      const wrapper = document.getElementById('posterPagesWrapper');
+      if (!wrapper) return [];
+
+      const initialPages = Array.from(wrapper.querySelectorAll('.poster-page:not(.all-unchecked)'));
+      if (initialPages.length === 0) return [];
+
+      const headerEl = initialPages[0].querySelector('.poster-header');
+
+      const activeSportBlocks = Array.from(
+        wrapper.querySelectorAll('.sport-block:not(.all-unchecked)')
+      );
+      const activeNoteSections = Array.from(
+        wrapper.querySelectorAll('.custom-notes-section:not(.all-unchecked)')
+      );
+
+      if (activeSportBlocks.length === 0 && activeNoteSections.length === 0) {
+        return [];
+      }
+
+      // Sort all active sport blocks globally by getSportRank() then name
+      activeSportBlocks.sort((a, b) => {
+        const nameA = a.querySelector('.sport-category h2')?.textContent?.trim() || '';
+        const nameB = b.querySelector('.sport-category h2')?.textContent?.trim() || '';
+        const rankA = getSportRank(nameA);
+        const rankB = getSportRank(nameB);
+        if (rankA !== rankB) return rankA - rankB;
+        return nameA.localeCompare(nameB);
+      });
+
+      const A4_MAX_HEIGHT_PX = 940;
+      const tiers = ['', 'auto-format-medium', 'auto-format-compact', 'auto-format-ultra'];
+
+      const buildPageEl = tierClass => {
+        const page = document.createElement('div');
+        page.className = `poster-page pdf-export-mode${tierClass ? ' ' + tierClass : ''}`;
+        if (headerEl) {
+          const clonedHeader = headerEl.cloneNode(true);
+          const clonedLogo = clonedHeader.querySelector('.brand-logo');
+          if (clonedLogo) {
+            clonedLogo.loading = 'eager';
+            clonedLogo.decoding = 'sync';
+            clonedLogo.src = resolvedLogoSrc;
+          }
+          page.appendChild(clonedHeader);
+        }
+        const main = document.createElement('main');
+        main.className = 'schedule-content';
+        page.appendChild(main);
+        return page;
+      };
+
+      const packForTier = tierClass => {
+        wrapper.innerHTML = '';
+        let currentPage = buildPageEl(tierClass);
+        let currentMain = currentPage.querySelector('.schedule-content');
+        wrapper.appendChild(currentPage);
+        const pages = [currentPage];
+
+        activeSportBlocks.forEach(block => {
+          const catEl = block.querySelector('.sport-category');
+          const hasBlocksOnPage = currentMain.querySelectorAll('.sport-block').length > 0;
+
+          if (catEl) {
+            catEl.classList.toggle('mt-large', hasBlocksOnPage);
+          }
+          currentMain.appendChild(block);
+
+          // Keep-together rule: if the whole sport block does not fit on the current page
+          // (and the page already has at least one sport block), move the entire sport block
+          // to a new page.
+          if (hasBlocksOnPage && currentPage.scrollHeight > A4_MAX_HEIGHT_PX) {
+            currentPage = buildPageEl(tierClass);
+            currentMain = currentPage.querySelector('.schedule-content');
+            wrapper.appendChild(currentPage);
+            pages.push(currentPage);
+            if (catEl) catEl.classList.remove('mt-large');
+            currentMain.appendChild(block);
+          }
+        });
+
+        // Append any checked custom note banners onto the last active page (or a new page if needed)
+        activeNoteSections.forEach(noteSec => {
+          currentMain.appendChild(noteSec);
+          if (
+            currentMain.querySelectorAll('.sport-block').length > 0 &&
+            currentPage.scrollHeight > A4_MAX_HEIGHT_PX &&
+            pages.length < MAX_PDF_PAGES
+          ) {
+            currentPage = buildPageEl(tierClass);
+            currentMain = currentPage.querySelector('.schedule-content');
+            wrapper.appendChild(currentPage);
+            pages.push(currentPage);
+            currentMain.appendChild(noteSec);
+          }
+        });
+
+        const maxScrollHeight = Math.max(...pages.map(p => p.scrollHeight));
+        return { pages, maxScrollHeight };
+      };
+
+      let bestResult = null;
+      for (let t = 0; t < tiers.length; t++) {
+        const res = packForTier(tiers[t]);
+        bestResult = { ...res, tierClass: tiers[t] };
+        if (res.pages.length <= MAX_PDF_PAGES && res.maxScrollHeight <= A4_MAX_HEIGHT_PX) {
+          break;
+        }
+      }
+
+      const finalPages = bestResult.pages;
+      let minZoom = 1;
+      if (bestResult.maxScrollHeight > A4_MAX_HEIGHT_PX) {
+        minZoom = Math.max(0.55, Number((A4_MAX_HEIGHT_PX / bestResult.maxScrollHeight).toFixed(3)));
+      }
+
+      // Apply the winning tier and zoom uniformly across ALL active pages
+      finalPages.forEach(pageEl => {
+        tiers.forEach(t => { if (t) pageEl.classList.remove(t); });
+        if (bestResult.tierClass) pageEl.classList.add(bestResult.tierClass);
+        pageEl.style.zoom = minZoom < 1 ? String(minZoom) : '';
+      });
+
+      repackedForExport = true;
+      return finalPages;
+    }
+
+    /**
+     * Export checked fixtures directly to Nelly Mc's Weekly_Sport_dd_mmm_yyyy.pdf
+     * Enforces a hard maximum of 2 pages and auto-formats each poster page to fit.
+     */
+    async function exportToPDF() {
+      const checkedCount = events.filter(e => e.checked).length;
+      if (checkedCount === 0) {
+        showToast('Please select at least one fixture before exporting to .pdf.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('exportPdfBtn');
+      const label = document.getElementById('exportPdfLabel');
+      const wrapper = document.getElementById('posterPagesWrapper');
+      const exportFileName = `${getFormattedExportBaseName()}.pdf`;
+
+      btn.disabled = true;
+      label.textContent = 'Exporting .pdf...';
+      wrapper.classList.add('pdf-export-mode');
+
+      const activePages = applyAutoFormatClasses().slice(0, MAX_PDF_PAGES);
+      activePages.forEach(pageEl => pageEl.classList.add('pdf-export-mode'));
+
+      // Ensure all images (especially .brand-logo) are fully decoded before html2canvas captures
+      await Promise.all(
+        activePages.flatMap(pageEl =>
+          Array.from(pageEl.querySelectorAll('img')).map(img =>
+            img.complete
+              ? (img.decode ? img.decode().catch(() => {}) : Promise.resolve())
+              : new Promise(resolve => {
+                  img.addEventListener('load', resolve, { once: true });
+                  img.addEventListener('error', resolve, { once: true });
+                })
+          )
+        )
+      );
+
+      const isMobileViewport = window.innerWidth <= 768;
+      const savedScrollX = window.scrollX || window.pageXOffset || 0;
+      const savedScrollY = window.scrollY || window.pageYOffset || 0;
+      window.scrollTo(0, 0);
+
+      const options = {
+        margin: [6, 6, 6, 6],
+        filename: exportFileName,
+        image: { type: 'jpeg', quality: 0.95 },
+        html2canvas: {
+          scale: isMobileViewport ? 1.5 : 2,
+          x: 0,
+          y: 0,
+          width: 820,
+          windowWidth: 820,
+          scrollX: 0,
+          scrollY: 0,
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: '#FFFFFF',
+          logging: false,
+          onclone: clonedDoc => {
+            clonedDoc.documentElement.style.margin = '0';
+            clonedDoc.documentElement.style.padding = '0';
+            clonedDoc.documentElement.style.width = '820px';
+            clonedDoc.body.style.margin = '0';
+            clonedDoc.body.style.padding = '0';
+            clonedDoc.body.style.background = '#FFFFFF';
+            clonedDoc.body.style.display = 'block';
+            clonedDoc.body.style.width = '820px';
+            const clonedWrapper = clonedDoc.getElementById('posterPagesWrapper');
+            if (clonedWrapper) {
+              clonedWrapper.style.width = '820px';
+              clonedWrapper.style.maxWidth = '820px';
+              clonedWrapper.style.margin = '0';
+              clonedWrapper.style.padding = '0';
+              clonedWrapper.style.display = 'block';
+            }
+            clonedDoc.querySelectorAll('.poster-page').forEach(p => {
+              p.style.margin = '0';
+            });
+          }
+        },
+        jsPDF: {
+          unit: 'mm',
+          format: 'a4',
+          orientation: 'portrait'
+        }
+      };
+
+      const prevTitle = document.title;
+
+      try {
+        if (typeof html2pdf === 'undefined') {
+          throw new Error('PDF generator unavailable');
+        }
+        if (activePages.length === 0) {
+          showToast('No active pages to export.', 'error');
+          return;
+        }
+
+        const probeDiv = document.createElement('div');
+        probeDiv.style.width = '1px';
+        probeDiv.style.height = '1px';
+        const doc = await html2pdf().set(options).from(probeDiv).toPdf().get('pdf');
+
+        const margin = 6;
+        const pageW = doc?.internal?.pageSize?.getWidth ? doc.internal.pageSize.getWidth() : 210;
+        const pageH = doc?.internal?.pageSize?.getHeight ? doc.internal.pageSize.getHeight() : 297;
+        const maxW = pageW - margin * 2;
+        const maxH = pageH - margin * 2;
+
+        for (let i = 0; i < activePages.length; i++) {
+          const pageCanvas = await html2pdf()
+            .set(options)
+            .from(activePages[i])
+            .toCanvas()
+            .get('canvas');
+
+          const imgW = pageCanvas.width;
+          const imgH = pageCanvas.height;
+          const scale = Math.min(maxW / imgW, maxH / imgH);
+          const drawW = imgW * scale;
+          const drawH = imgH * scale;
+          const x = margin + (maxW - drawW) / 2;
+          const y = margin;
+
+          if (i > 0) {
+            doc.addPage('a4', 'portrait');
+          }
+          const imgData = pageCanvas.toDataURL('image/jpeg', 0.95);
+          doc.addImage(imgData, 'JPEG', x, y, drawW, drawH);
+        }
+
+        const safeDownloadName = exportFileName.replace(/['’]/g, '');
+        try {
+          const pdfBlob = new Blob([doc.output('arraybuffer')], { type: 'application/pdf' });
+          const blobUrl = URL.createObjectURL(pdfBlob);
+          const link = document.createElement('a');
+          link.href = blobUrl;
+          link.download = safeDownloadName;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+        } catch (_) {
+          doc.save(safeDownloadName);
+        }
+        showToast(
+          `Exported ${safeDownloadName} (${activePages.length} page${activePages.length === 1 ? '' : 's'}) successfully!`,
+          'success'
+        );
+      } catch (err) {
+        console.error('PDF export failed:', err);
+        showToast(`Could not save .pdf: ${err && err.message ? err.message : 'Export failed'}`, 'error');
+      } finally {
+        document.title = prevTitle;
+        clearAutoFormatClasses();
+        wrapper.classList.remove('pdf-export-mode');
+        window.scrollTo(savedScrollX, savedScrollY);
+        btn.disabled = false;
+        label.textContent = 'Export to .pdf';
+      }
+    }
+
+    /**
+     * Export current HTML file as Nelly Mc's Weekly_Sport_dd_mmm_yyyy.html
+     * Preserves all manually added events, custom text notes, and checkbox states!
+     */
+    function exportToHTML() {
+      const exportFileName = `${getFormattedExportBaseName()}.html`;
+      let stateTag = document.getElementById('savedScheduleState');
+      if (!stateTag) {
+        stateTag = document.createElement('script');
+        stateTag.id = 'savedScheduleState';
+        stateTag.type = 'application/json';
+        document.body.appendChild(stateTag);
+      }
+      stateTag.textContent = JSON.stringify({
+        weekStartISO: toLocalISOString(WEEK_START_DATE),
+        events,
+        customNotes
+      });
+
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = exportFileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${exportFileName} successfully!`, 'success');
+    }
+
+    /**
+     * Export checked events (or all events if none checked) as a CSV compatible
+     * with Nelly Mc's main website Google Sheet CMS (`js/menu.js` & `js/sports-print.js`).
+     */
+    function exportToWebsiteCSV() {
+      const checked = getSortedFilteredEvents().filter(e => e.checked);
+      const sourceEvents = checked.length > 0 ? checked : getSortedFilteredEvents();
+      if (sourceEvents.length === 0) {
+        showToast('No events available to export.', 'error');
+        return;
+      }
+
+      const escapeCsv = val => {
+        const str = String(val ?? '');
+        return /[",\r\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+      };
+
+      const rows = [['Date', 'Sport Category', 'Time', 'Competition', 'Match', 'Logo URL']];
+      for (const ev of sourceEvents) {
+        const [yyyy, mm, dd] = (ev.dateSort || '').split('-');
+        const dateUk = dd && mm && yyyy ? `${dd}/${mm}/${yyyy}` : ev.dateDisplay || '';
+        const logoEntry = DRIVE_COMPETITION_LOGOS[ev.badgeType];
+        const logoUrl = (logoEntry && (logoEntry.url || logoEntry.localUrl)) || '';
+        rows.push([dateUk, ev.sport, ev.time, ev.competition, ev.title, logoUrl].map(escapeCsv));
+      }
+
+      const csvContent = rows.map(r => r.join(',')).join('\r\n');
+      const base = getFormattedExportBaseName().replace("Nelly Mc's Weekly_Sport", 'Nelly_Mcs_Website_Sports');
+      const exportFileName = `${base}.csv`;
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = exportFileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${exportFileName} (${sourceEvents.length} rows) for Main Website CMS!`, 'success');
+    }
+
+    function addDaysISO(isoDate, days) {
+      const [y, m, d] = isoDate.split('-').map(Number);
+      return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+    }
+
+    function snapToMondayISO(isoDate) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate || '')) return '';
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const day = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0=Sun, 1=Mon
+      const offset = day === 0 ? -6 : 1 - day;
+      return addDaysISO(isoDate, offset);
+    }
+
+    function toMadridPartsBrowser(dateInput) {
+      const dt = dateInput instanceof Date ? dateInput : new Date(dateInput);
+      if (Number.isNaN(dt.getTime())) return null;
+      const parts = {};
+      new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Madrid',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(dt).forEach(p => { parts[p.type] = p.value; });
+      const hh = parts.hour === '24' ? '00' : parts.hour;
+      return { date: `${parts.year}-${parts.month}-${parts.day}`, time_cet: `${hh}:${parts.minute}` };
+    }
+
+    function inMadridWindow(dateStr, timeStr, fromDate, toDate) {
+      return Boolean(dateStr && timeStr && dateStr >= fromDate && dateStr <= toDate && timeStr >= '11:30' && timeStr <= '23:59');
+    }
+
+    function isOldFirmBrowser(home = '', away = '') {
+      const h = home.toLowerCase();
+      const a = away.toLowerCase();
+      return (h.includes('celtic') && a.includes('rangers')) || (h.includes('rangers') && a.includes('celtic'));
+    }
+
+    async function runWithPool(items, limit, fn) {
+      const out = new Array(items.length);
+      let idx = 0;
+      const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+        while (idx < items.length) {
+          const i = idx++;
+          out[i] = await fn(items[i], i);
+        }
+      });
+      await Promise.all(workers);
+      return out;
+    }
+
+    /**
+     * Fetch live Monday–Sunday fixtures directly in the browser for any selected week
+     * via CORS-enabled public feeds (ESPN 7-day scoreboards + Jolpica F1).
+     */
+    async function fetchWeekInBrowser() {
+      const pickerEl = document.getElementById('toolbarWeekDate');
+      const btn = document.getElementById('fetchWeekBtn');
+      const label = document.getElementById('fetchWeekLabel');
+      const rawDate = pickerEl?.value || toLocalISOString(WEEK_START_DATE);
+      const fromDate = snapToMondayISO(rawDate);
+      if (!fromDate) {
+        showToast('Please select a valid start date.', 'error');
+        return;
+      }
+      const toDate = addDaysISO(fromDate, 6);
+      applyWeekStartISO(fromDate);
+
+      btn.disabled = true;
+      label.textContent = 'Selecting...';
+      showToast(`Fetching live fixtures for ${fromDate} to ${toDate}...`, 'info');
+
+      try {
+        const espnTeamFeeds = [
+          { path: 'soccer/eng.1', sport: 'Football', competition: 'Premier League' },
+          { path: 'soccer/eng.fa', sport: 'Football', competition: 'FA Cup' },
+          { path: 'soccer/eng.league_cup', sport: 'Football', competition: 'EFL Carabao Cup' },
+          { path: 'soccer/uefa.champions', sport: 'Football', competition: 'UEFA Champions League' },
+          { path: 'soccer/uefa.europa', sport: 'Football', competition: 'UEFA Europa League' },
+          { path: 'soccer/uefa.europa.conf', sport: 'Football', competition: 'UEFA Conference League' },
+          { path: 'soccer/sco.1', sport: 'Football', competition: 'Scottish Premiership', oldFirmOnly: true },
+          { path: 'soccer/uefa.nations', sport: 'Football', competition: 'UEFA Nations League' },
+          { path: 'soccer/fifa.world', sport: 'Football', competition: 'FIFA World Cup' },
+          { path: 'soccer/uefa.euro', sport: 'Football', competition: 'UEFA European Championship' },
+          { path: 'rugby/289234', sport: 'Rugby Union', competition: 'Rugby Union Internationals' },
+          { path: 'rugby/17567', sport: 'Rugby Union', competition: 'Nations Championship' },
+          { path: 'rugby/180659', sport: 'Rugby Union', competition: 'Six Nations' },
+          { path: 'rugby/270557', sport: 'Rugby Union', competition: 'United Rugby Championship' },
+          { path: 'rugby/271937', sport: 'Rugby Union', competition: 'European Rugby Champions Cup' },
+          { path: 'rugby/164205', sport: 'Rugby Union', competition: 'Rugby World Cup' }
+        ];
+
+        const dayQueries = [];
+        for (let i = 0; i < 7; i++) {
+          const compact = addDaysISO(fromDate, i).replace(/-/g, '');
+          for (const f of espnTeamFeeds) {
+            dayQueries.push({ ...f, compact });
+          }
+        }
+
+        const collected = [];
+        let feedWarnings = 0;
+
+        const teamPromise = runWithPool(dayQueries, 12, async q => {
+          try {
+            const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/${q.path}/scoreboard?dates=${q.compact}`);
+            if (!res.ok) return;
+            const data = await res.json();
+            for (const ev of data.events || []) {
+              const madrid = toMadridPartsBrowser(ev.date);
+              if (!madrid || !inMadridWindow(madrid.date, madrid.time_cet, fromDate, toDate)) continue;
+              const comp = ev.competitions?.[0] || {};
+              const comps = comp.competitors || [];
+              const home = comps.find(c => c.homeAway === 'home')?.team?.displayName || '';
+              const away = comps.find(c => c.homeAway === 'away')?.team?.displayName || '';
+              if (!home || !away) continue;
+              if (q.oldFirmOnly && !isOldFirmBrowser(home, away)) continue;
+              const v = comp.venue || {};
+              collected.push({
+                sport: q.sport,
+                competition: q.competition,
+                stage: comp.notes?.[0]?.headline || ev.season?.slug || 'Fixture',
+                home_team: home,
+                away_team: away,
+                venue: [v.fullName, v.address?.city].filter(Boolean).join(', ') || 'TBC',
+                date: madrid.date,
+                time_cet: madrid.time_cet,
+                status: comp.status?.type?.completed ? 'finished' : 'not_started'
+              });
+            }
+          } catch (_) { feedWarnings++; }
+        });
+
+        const golfRange = `${fromDate.replace(/-/g, '')}-${toDate.replace(/-/g, '')}`;
+        const golfPromise = Promise.all([
+          { slug: 'pga', label: 'PGA Tour' },
+          { slug: 'eur', label: 'DP World Tour' }
+        ].map(async t => {
+          try {
+            const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/golf/${t.slug}/scoreboard?dates=${golfRange}`);
+            if (!res.ok) return;
+            const data = await res.json();
+            for (const ev of data.events || []) {
+              const comp = ev.competitions?.[0] || {};
+              const startM = toMadridPartsBrowser(ev.date || comp.date);
+              const endM = ev.endDate ? toMadridPartsBrowser(ev.endDate) : startM;
+              if (!startM) continue;
+              if (!(startM.date <= toDate && (endM?.date || startM.date) >= fromDate)) continue;
+              if (!inMadridWindow(startM.date, startM.time_cet, fromDate, toDate)) continue;
+              const v = comp.venue || ev.venue || {};
+              collected.push({
+                sport: 'Golf',
+                competition: `${t.label} — ${ev.name || ev.shortName || 'Tournament'}`,
+                stage: comp.status?.type?.shortDetail || 'Tournament Play',
+                venue: [v.fullName, v.address?.city, v.address?.country].filter(Boolean).join(', ') || 'TBC',
+                date: startM.date,
+                time_cet: startM.time_cet,
+                status: 'not_started'
+              });
+            }
+          } catch (_) { feedWarnings++; }
+        }));
+
+        const startYr = Number(fromDate.slice(0, 4));
+        const endYr = Number(toDate.slice(0, 4));
+        const f1Years = startYr === endYr ? [startYr] : [startYr, endYr];
+        const f1Promise = Promise.all(f1Years.map(async yr => {
+          try {
+            const res = await fetch(`https://api.jolpi.ca/ergast/f1/${yr}.json`);
+            if (!res.ok) return;
+            const data = await res.json();
+            for (const race of data?.MRData?.RaceTable?.Races || []) {
+              const loc = race.Circuit?.Location || {};
+              const venue = [race.Circuit?.circuitName, loc.country || loc.locality].filter(Boolean).join(', ') || 'TBC';
+              const sessions = [];
+              if (race.Sprint?.date && race.Sprint?.time) sessions.push({ stage: 'Sprint', date: race.Sprint.date, time: race.Sprint.time });
+              if (race.Qualifying?.date && race.Qualifying?.time) sessions.push({ stage: 'Qualifying', date: race.Qualifying.date, time: race.Qualifying.time });
+              if (race.date && race.time) sessions.push({ stage: 'Race', date: race.date, time: race.time });
+              for (const s of sessions) {
+                const utc = s.time.endsWith('Z') ? `${s.date}T${s.time}` : `${s.date}T${s.time}Z`;
+                const madrid = toMadridPartsBrowser(utc);
+                if (!madrid || !inMadridWindow(madrid.date, madrid.time_cet, fromDate, toDate)) continue;
+                collected.push({
+                  sport: 'Formula One',
+                  competition: race.raceName || 'Formula 1 Grand Prix',
+                  stage: s.stage,
+                  venue,
+                  date: madrid.date,
+                  time_cet: madrid.time_cet,
+                  status: 'not_started'
+                });
+              }
+            }
+          } catch (_) { feedWarnings++; }
+        }));
+
+        await Promise.all([teamPromise, golfPromise, f1Promise]);
+
+        const seen = new Set();
+        const deduped = [];
+        for (const ev of collected) {
+          const norm = s => (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+          const key = [ev.sport, ev.competition, ev.home_team ? norm(ev.home_team) : norm(ev.stage), norm(ev.away_team), ev.date, ev.time_cet].join('|');
+          if (seen.has(key)) continue;
+          seen.add(key);
+          deduped.push(ev);
+        }
+        deduped.sort((a, b) => {
+          if (a.date !== b.date) return a.date.localeCompare(b.date);
+          const rankA = getSportRank(a.sport);
+          const rankB = getSportRank(b.sport);
+          if (rankA !== rankB) return rankA - rankB;
+          if (a.time_cet !== b.time_cet) return a.time_cet.localeCompare(b.time_cet);
+          return a.sport.localeCompare(b.sport);
+        });
+
+        INITIAL_EVENTS = deduped.map(mapRawEventToPosterItem);
+        events = JSON.parse(JSON.stringify(INITIAL_EVENTS));
+        customNotes = [];
+        undoStack.length = 0;
+        updateUndoButton();
+        renderPoster();
+
+        const warnNote = feedWarnings > 0 ? ` (${feedWarnings} request warnings)` : '';
+        showToast(
+          `Loaded ${events.length} fixture${events.length === 1 ? '' : 's'} for week starting ${fromDate}${warnNote}. Tick fixtures to select!`,
+          events.length > 0 ? 'success' : 'info'
+        );
+      } catch (err) {
+        console.error('In-browser week fetch error:', err);
+        showToast(`Failed to fetch week: ${err.message}`, 'error');
+      } finally {
+        btn.disabled = false;
+        label.textContent = 'Select Week';
+      }
+    }
+
+    /**
+     * Native Browser Print
+     */
+    function printSchedule() {
+      const checkedCount = events.filter(e => e.checked).length;
+      if (checkedCount === 0) {
+        showToast('Please select at least one fixture before printing.', 'error');
+        return;
+      }
+      const prevTitle = document.title;
+      document.title = getFormattedExportBaseName();
+      const pages = applyAutoFormatClasses();
+      const cleanup = () => {
+        document.title = prevTitle;
+        clearAutoFormatClasses();
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+
+      const imgs = pages.flatMap(p => Array.from(p.querySelectorAll('img')));
+      const waitForImages = Promise.all(
+        imgs.map(img =>
+          img.complete
+            ? (img.decode ? img.decode().catch(() => {}) : Promise.resolve())
+            : new Promise(resolve => {
+                img.addEventListener('load', resolve, { once: true });
+                img.addEventListener('error', resolve, { once: true });
+              })
+        )
+      );
+      waitForImages.then(() => {
+        setTimeout(() => window.print(), 50);
+      });
+    }
+
+    window.addEventListener('beforeprint', () => {
+      if (!repackedForExport) {
+        applyAutoFormatClasses();
+      }
+    });
+
+    window.addEventListener('unhandledrejection', function (event) {
+      if (event && event.reason && event.reason.isTrusted) {
+        event.preventDefault();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const embeddedFrom = SCHEDULE_DATA?.metadata?.date_range?.from || toLocalISOString(WEEK_START_DATE);
+      const embeddedTo = SCHEDULE_DATA?.metadata?.date_range?.to || addDaysISO(embeddedFrom, 6);
+      const madridNow = toMadridPartsBrowser(new Date());
+      const pickerEl = document.getElementById('toolbarWeekDate');
+
+      if (pickerEl) {
+        pickerEl.addEventListener('change', () => {
+          const snapped = snapToMondayISO(pickerEl.value);
+          if (snapped) applyWeekStartISO(snapped);
+        });
+      }
+
+      if (madridNow && madridNow.date > embeddedTo) {
+        const currentMondayISO = snapToMondayISO(madridNow.date);
+        applyWeekStartISO(currentMondayISO);
+        renderPoster();
+        if (currentMondayISO && currentMondayISO !== embeddedFrom) {
+          fetchWeekInBrowser();
+        }
+      } else {
+        applyWeekStartISO(toLocalISOString(WEEK_START_DATE));
+        renderPoster();
+      }
+    });
+  </script>
+</body>
+
+</html>
