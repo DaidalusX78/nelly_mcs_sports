@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nelly Mc's Marbella - Sports Coverage (v01.25)</title>
+  <title>Nelly Mc's Marbella - Sports Coverage (v01.26)</title>
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
   <link rel="icon" type="image/webp" sizes="32x32" href="assets/images/favicon-32x32.webp">
   <link rel="icon" type="image/webp" sizes="16x16" href="assets/images/favicon-16x16.webp">
@@ -1355,7 +1355,7 @@
             </svg>
           </div>
           <h3>Nelly Mc's Sports Planner — How-To Guide</h3>
-          <span class="version-badge" id="helpModalVersionBadge">v01.25</span>
+          <span class="version-badge" id="helpModalVersionBadge">v01.26</span>
         </div>
         <button type="button" class="close-modal-btn" onclick="closeHelpModal()" aria-label="Close guide">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -1475,11 +1475,11 @@
 
   <!-- Designer Credit (HTML View Only, Excluded from PDF & Print) -->
   <footer class="designer-credit no-export">
-    Created and Designed by Marc Bailey &middot; <span id="footerVersionLabel">v01.25</span>
+    Created and Designed by Marc Bailey &middot; <span id="footerVersionLabel">v01.26</span>
   </footer>
 
   <script>
-    const APP_VERSION = 'v01.25';
+    const APP_VERSION = 'v01.26';
     // Week start date (Monday) used for dynamic export filenames: dd_mmm_yyyy
     let WEEK_START_DATE = new Date(2026, 11, 7); // 2026-12-07
 
@@ -3973,7 +3973,11 @@
       });
     }
 
-    window.addEventListener('beforeprint', applyAutoFormatClasses);
+    window.addEventListener('beforeprint', () => {
+      if (!repackedForExport) {
+        applyAutoFormatClasses();
+      }
+    });
 
     window.addEventListener('unhandledrejection', function (event) {
       if (event && event.reason && event.reason.isTrusted) {
