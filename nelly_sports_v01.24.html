@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nelly Mc's Marbella - Sports Coverage (v01.23)</title>
+  <title>Nelly Mc's Marbella - Sports Coverage (v01.24)</title>
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
   <link rel="icon" type="image/webp" sizes="32x32" href="assets/images/favicon-32x32.webp">
   <link rel="icon" type="image/webp" sizes="16x16" href="assets/images/favicon-16x16.webp">
@@ -1355,7 +1355,7 @@
             </svg>
           </div>
           <h3>Nelly Mc's Sports Planner — How-To Guide</h3>
-          <span class="version-badge" id="helpModalVersionBadge">v01.23</span>
+          <span class="version-badge" id="helpModalVersionBadge">v01.24</span>
         </div>
         <button type="button" class="close-modal-btn" onclick="closeHelpModal()" aria-label="Close guide">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -1475,11 +1475,11 @@
 
   <!-- Designer Credit (HTML View Only, Excluded from PDF & Print) -->
   <footer class="designer-credit no-export">
-    Created and Designed by Marc Bailey &middot; <span id="footerVersionLabel">v01.23</span>
+    Created and Designed by Marc Bailey &middot; <span id="footerVersionLabel">v01.24</span>
   </footer>
 
   <script>
-    const APP_VERSION = 'v01.23';
+    const APP_VERSION = 'v01.24';
     // Week start date (Monday) used for dynamic export filenames: dd_mmm_yyyy
     let WEEK_START_DATE = new Date(2026, 11, 7); // 2026-12-07
 
@@ -3337,7 +3337,13 @@
       const initialPages = Array.from(wrapper.querySelectorAll('.poster-page:not(.all-unchecked)'));
       if (initialPages.length === 0) return [];
 
-      const headerTemplate = initialPages[0].querySelector('.poster-header')?.outerHTML || '';
+      const headerEl = initialPages[0].querySelector('.poster-header');
+      const headerImg = headerEl?.querySelector('.brand-logo');
+      const resolvedLogoSrc =
+        headerImg && headerImg.complete && headerImg.naturalWidth > 0
+          ? headerImg.currentSrc || headerImg.src
+          : NELLY_MCS_LOGO_FALLBACK;
+
       const activeSportBlocks = Array.from(
         wrapper.querySelectorAll('.sport-block:not(.all-unchecked)')
       );
@@ -3365,7 +3371,19 @@
       const buildPageEl = tierClass => {
         const page = document.createElement('div');
         page.className = `poster-page pdf-export-mode${tierClass ? ' ' + tierClass : ''}`;
-        page.innerHTML = `${headerTemplate}<main class="schedule-content"></main>`;
+        if (headerEl) {
+          const clonedHeader = headerEl.cloneNode(true);
+          const clonedLogo = clonedHeader.querySelector('.brand-logo');
+          if (clonedLogo) {
+            clonedLogo.loading = 'eager';
+            clonedLogo.decoding = 'sync';
+            clonedLogo.src = resolvedLogoSrc;
+          }
+          page.appendChild(clonedHeader);
+        }
+        const main = document.createElement('main');
+        main.className = 'schedule-content';
+        page.appendChild(main);
         return page;
       };
 
@@ -3466,6 +3484,20 @@
 
       const activePages = applyAutoFormatClasses().slice(0, MAX_PDF_PAGES);
       activePages.forEach(pageEl => pageEl.classList.add('pdf-export-mode'));
+
+      // Ensure all images (especially .brand-logo) are fully decoded before html2canvas captures
+      await Promise.all(
+        activePages.flatMap(pageEl =>
+          Array.from(pageEl.querySelectorAll('img')).map(img =>
+            img.complete
+              ? (img.decode ? img.decode().catch(() => {}) : Promise.resolve())
+              : new Promise(resolve => {
+                  img.addEventListener('load', resolve, { once: true });
+                  img.addEventListener('error', resolve, { once: true });
+                })
+          )
+        )
+      );
 
       const isMobileViewport = window.innerWidth <= 768;
       const savedScrollX = window.scrollX || window.pageXOffset || 0;
@@ -3915,14 +3947,28 @@
       }
       const prevTitle = document.title;
       document.title = getFormattedExportBaseName();
-      applyAutoFormatClasses();
+      const pages = applyAutoFormatClasses();
       const cleanup = () => {
         document.title = prevTitle;
         clearAutoFormatClasses();
         window.removeEventListener('afterprint', cleanup);
       };
       window.addEventListener('afterprint', cleanup);
-      window.print();
+
+      const imgs = pages.flatMap(p => Array.from(p.querySelectorAll('img')));
+      const waitForImages = Promise.all(
+        imgs.map(img =>
+          img.complete
+            ? (img.decode ? img.decode().catch(() => {}) : Promise.resolve())
+            : new Promise(resolve => {
+                img.addEventListener('load', resolve, { once: true });
+                img.addEventListener('error', resolve, { once: true });
+              })
+        )
+      );
+      waitForImages.then(() => {
+        setTimeout(() => window.print(), 50);
+      });
     }
 
     window.addEventListener('beforeprint', applyAutoFormatClasses);
