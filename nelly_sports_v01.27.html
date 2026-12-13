@@ -574,7 +574,7 @@
       width: 100%;
       max-width: 800px;
       min-height: 1050px;
-      padding: 30px 40px;
+      padding: 25px 25px;
       border-radius: 12px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     }
@@ -582,11 +582,11 @@
     /* Header & Logo */
     .poster-header {
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 15px;
     }
 
     .brand-logo {
-      max-width: 200px;
+      max-width: 175px;
       height: auto;
       margin-bottom: 5px;
       display: inline-block;
@@ -615,12 +615,12 @@
     .sport-category h2 {
       color: var(--text-dark);
       font-size: 1.2rem;
-      font-weight: 500;
+      font-weight: bold;
       letter-spacing: 1.5px;
     }
 
     .mt-large {
-      margin-top: 45px;
+      margin-top: 25px;
     }
 
     /* Day Sections */
@@ -1495,7 +1495,7 @@
       const d = dateObj.getDate();
       const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
       const suffix = (d >= 11 && d <= 13) ? 'th' : (d % 10 === 1 ? 'st' : (d % 10 === 2 ? 'nd' : (d % 10 === 3 ? 'rd' : 'th')));
-      return `Sports coverage - Week Starting ${d}${suffix} ${months[dateObj.getMonth()]}`;
+      return `Sports Coverage - Week Starting ${d}${suffix} ${months[dateObj.getMonth()]}`;
     }
 
     function getFormattedExportBaseName(dateObj = WEEK_START_DATE) {
@@ -3315,7 +3315,7 @@
 
     const MAX_PDF_PAGES = 2;
 
-      let repackedForExport = false;
+    let repackedForExport = false;
 
     function clearAutoFormatClasses() {
       if (repackedForExport) {
@@ -3375,7 +3375,7 @@
         return nameA.localeCompare(nameB);
       });
 
-      const A4_MAX_HEIGHT_PX = 940;
+      const A4_MAX_HEIGHT_PX = 1040;
       const tiers = ['', 'auto-format-medium', 'auto-format-compact', 'auto-format-ultra'];
 
       const buildPageEl = tierClass => {
@@ -3500,11 +3500,11 @@
         activePages.flatMap(pageEl =>
           Array.from(pageEl.querySelectorAll('img')).map(img =>
             img.complete
-              ? (img.decode ? img.decode().catch(() => {}) : Promise.resolve())
+              ? (img.decode ? img.decode().catch(() => { }) : Promise.resolve())
               : new Promise(resolve => {
-                  img.addEventListener('load', resolve, { once: true });
-                  img.addEventListener('error', resolve, { once: true });
-                })
+                img.addEventListener('load', resolve, { once: true });
+                img.addEventListener('error', resolve, { once: true });
+              })
           )
         )
       );
@@ -3969,11 +3969,11 @@
       const waitForImages = Promise.all(
         imgs.map(img =>
           img.complete
-            ? (img.decode ? img.decode().catch(() => {}) : Promise.resolve())
+            ? (img.decode ? img.decode().catch(() => { }) : Promise.resolve())
             : new Promise(resolve => {
-                img.addEventListener('load', resolve, { once: true });
-                img.addEventListener('error', resolve, { once: true });
-              })
+              img.addEventListener('load', resolve, { once: true });
+              img.addEventListener('error', resolve, { once: true });
+            })
         )
       );
       waitForImages.then(() => {
