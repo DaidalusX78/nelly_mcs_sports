@@ -9,7 +9,7 @@ Generates an editable A4 schedule (`11:30–23:59` `Europe/Madrid` local time, M
 ## Live Links & Versioning
 
 - **GitHub Pages (Live Web App Entry):** Enable GitHub Pages from `main` -> `/ (root)` in your GitHub repo settings to serve `https://daidalusx78.github.io/nelly_mcs_sports/` via [index.html](index.html), which automatically redirects to the latest versioned poster.
-- **Active Poster App:** `nelly_sports_v01.09.html` (`v01.09`)
+- **Active Poster App:** `nelly_sports_v01.28.html` (`v01.28`)
 - **Versioning Scheme:** `nelly_sports_vXX.YY.html` — upon each update or `--bump`, the previous version moves to `Archive/` (git-ignored) and the new version displays inside `<title>`, `#toolbarVersionBadge`, `#footerVersionLabel`, `APP_VERSION`, and `index.html`.
 - **Internal Working Notes:** `Archive/` and `app_dev_work/` (credentials, prompt notes, raw API docs) are excluded via `.gitignore`.
 
@@ -20,7 +20,7 @@ Generates an editable A4 schedule (`11:30–23:59` `Europe/Madrid` local time, M
 ```text
 nelly_mcs_sports/
 ├── index.html                        # GitHub Pages entry redirecting to latest version
-├── nelly_sports_v01.09.html          # Interactive self-contained poster & PDF/CSV builder
+├── nelly_sports_v01.28.html          # Interactive self-contained poster & PDF/CSV builder
 ├── fetch-weekly-sports.js            # Automated weekly fixture fetcher & updater (Node 18+)
 ├── register-weekly-schedule.ps1      # Registers Windows Task Scheduler (Mondays 06:00)
 ├── assets/images/                    # Competition & venue crests loaded locally first
@@ -36,12 +36,12 @@ nelly_mcs_sports/
 ## Quick Start
 
 ### 1. View, Edit & Export in Browser
-Open `nelly_sports_v01.09.html` locally or via GitHub Pages:
-- **Week Picker + Fetch Week:** Displays `DD/MM/YYYY` (automatically advancing to the current week when opened later), snaps to Monday, and fetches live Monday–Sunday fixtures (`11:30–23:59` `Europe/Madrid` time) directly in the browser.
-- **Tick fixtures** to include them on the printed/PDF poster (unselected fixtures stay readable on screen and are hidden when exporting/printing).
-- **Add Event / Add Announcement:** Use the **ADD EVENT** and **ADD ANNOUNCEMENT** toolbar buttons to reveal or hide each drawer independently.
-- **Update Website** downloads `Nelly_Mcs_Website_Sports_dd_mmm_yyyy.csv` formatted with columns `Date,Sport Category,Time,Competition,Match,Logo URL` (`DD/MM/YYYY`) ready to import/paste into the main Nelly Mc's Google Sheet (`js/menu.js` & `js/sports-print.js`).
-- **Export to .pdf** auto-formats selected events onto at most 2 A4 pages (`Nelly Mc's Weekly_Sport_dd_mmm_yyyy.pdf`).
+Open `nelly_sports_v01.28.html` locally or via GitHub Pages:
+- **Week Picker + Select Week:** Displays `DD/MM/YYYY` (automatically advancing to the current week when opened later), snaps to Monday, and fetches live Monday–Sunday fixtures (`11:30–23:59` `Europe/Madrid` time) directly in the browser.
+- **Tick fixtures** to include them on the printed/PDF poster (unselected fixtures stay readable on screen and are hidden when exporting/printing). Use the edit pencil icon to tweak any fixture's details.
+- **+ Add dropdown:** Choose **Add Event** or **Add Announcement** to reveal each drawer independently (with custom sport and custom page support).
+- **Update Website** *(currently disabled pending direct Google Apps Script push)* — formats a CSV (`Date,Sport Category,Time,Competition,Match,Logo URL`) for the main Nelly Mc's Google Sheet CMS.
+- **Export to .pdf** downloads a local A4 PDF (max 2 pages, keep-together sport-block pagination, uniform scaling across pages).
 
 ### 2. Automated Weekly Fixture Ingestion (`fetch-weekly-sports.js`)
 Requires **Node.js 18+** (uses built-in `fetch`, zero third-party npm dependencies).
@@ -74,8 +74,8 @@ Requires **Node.js 18+** (uses built-in `fetch`, zero third-party npm dependenci
 
 | Sport | Sources | Auth | Notes |
 | --- | --- | --- | --- |
-| **Football** (EPL, UCL, UEL, UECL, Scottish Premiership [Old Firm only], World Cup, Euros, Nations League) | [API-Football v3](https://v3.football.api-sports.io/) + ESPN 7-Day Scoreboards | `x-apisports-key` (`.env`) | Merges API-Sports with ESPN `eng.1`, `uefa.champions`, `uefa.europa`, `uefa.europa.conf`, `sco.1`, `uefa.nations`, `fifa.world`, `uefa.euro` across all 7 days |
-| **Rugby Union** (Internationals, Six Nations, URC, Champions Cup, World Cup) | [API-Rugby v1](https://v1.rugby.api-sports.io/) + ESPN 7-Day Scoreboards | `x-apisports-key` (`.env`) | Merges API-Sports with ESPN `289234`, `180659`, `270557`, `271937`, `164205` |
+| **Football** (Premier League, FA Cup, EFL Carabao Cup, UCL, UEL, UECL, Scottish Premiership [Old Firm only], World Cup, Euros, Nations League) | [API-Football v3](https://v3.football.api-sports.io/) + ESPN 7-Day Scoreboards | `x-apisports-key` (`.env`) | Merges API-Sports with ESPN `eng.1`, `eng.fa`, `eng.league_cup`, `uefa.champions`, `uefa.europa`, `uefa.europa.conf`, `sco.1`, `uefa.nations`, `fifa.world`, `uefa.euro` across all 7 days |
+| **Rugby Union** (Internationals, Nations Championship, Six Nations, URC, Champions Cup, World Cup) | [API-Rugby v1](https://v1.rugby.api-sports.io/) + ESPN 7-Day Scoreboards | `x-apisports-key` (`.env`) | Merges API-Sports with ESPN `289234`, `17567`, `180659`, `270557`, `271937`, `164205` |
 | **Formula 1** (Sprint, Qualifying, Race) | [Jolpica F1](https://api.jolpi.ca/ergast/f1/) | `User-Agent` | `/ergast/f1/{year}.json` |
 | **Golf** (PGA Tour & DP World Tour) | ESPN Public JSON | `Accept: application/json` | `/golf/pga/scoreboard`, `/golf/eur/scoreboard` |
 | **Darts** (PDC & Major Tournaments) | [TheSportsDB v1](https://www.thesportsdb.com/api/v1/json/123) | `THESPORTSDB_API_KEY` (`123` default) | `/eventsday.php?d={YYYY-MM-DD}&s=Darts` |
