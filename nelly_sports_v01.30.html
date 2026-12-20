@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nelly Mc's Marbella - Sports Coverage (v01.29)</title>
+  <title>Nelly Mc's Marbella - Sports Coverage (v01.30)</title>
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
   <link rel="icon" type="image/webp" sizes="32x32" href="assets/images/favicon-32x32.webp">
   <link rel="icon" type="image/webp" sizes="16x16" href="assets/images/favicon-16x16.webp">
@@ -1363,7 +1363,7 @@
             </svg>
           </div>
           <h3>Nelly Mc's Sports Planner — How-To Guide</h3>
-          <span class="version-badge" id="helpModalVersionBadge">v01.29</span>
+          <span class="version-badge" id="helpModalVersionBadge">v01.30</span>
         </div>
         <button type="button" class="close-modal-btn" onclick="closeHelpModal()" aria-label="Close guide">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -1483,11 +1483,11 @@
 
   <!-- Designer Credit (HTML View Only, Excluded from PDF & Print) -->
   <footer class="designer-credit no-export">
-    Created and Designed by Marc Bailey &middot; <span id="footerVersionLabel">v01.29</span>
+    Created and Designed by Marc Bailey &middot; <span id="footerVersionLabel">v01.30</span>
   </footer>
 
   <script>
-    const APP_VERSION = 'v01.29';
+    const APP_VERSION = 'v01.30';
     // Week start date (Monday) used for dynamic export filenames: dd_mmm_yyyy
     let WEEK_START_DATE = new Date(2026, 11, 14); // 2026-12-14
 
@@ -2971,6 +2971,14 @@
         return nameA.localeCompare(nameB);
       });
 
+      // Extract ordered sport sections with their active day-groups
+      const sportEntries = activeSportBlocks.map(block => {
+        const sportName = block.querySelector('.sport-category h2')?.textContent?.trim() || '';
+        const catEl = block.querySelector('.sport-category');
+        const dayGroups = Array.from(block.querySelectorAll('.day-group:not(.all-unchecked)'));
+        return { sportName, catEl, dayGroups };
+      }).filter(entry => entry.dayGroups.length > 0);
+
       const A4_MAX_HEIGHT_PX = 1040;
       const tiers = ['', 'auto-format-medium', 'auto-format-compact', 'auto-format-ultra'];
 
@@ -2993,6 +3001,19 @@
         return page;
       };
 
+      const createSportBlockOnPage = (mainEl, catEl) => {
+        const sb = document.createElement('div');
+        sb.className = 'sport-block';
+        if (catEl) {
+          const clonedCat = catEl.cloneNode(true);
+          const hasBlocksOnPage = mainEl.querySelectorAll('.sport-block').length > 0;
+          clonedCat.classList.toggle('mt-large', hasBlocksOnPage);
+          sb.appendChild(clonedCat);
+        }
+        mainEl.appendChild(sb);
+        return sb;
+      };
+
       const packForTier = tierClass => {
         wrapper.innerHTML = '';
         let currentPage = buildPageEl(tierClass);
@@ -3000,26 +3021,30 @@
         wrapper.appendChild(currentPage);
         const pages = [currentPage];
 
-        activeSportBlocks.forEach(block => {
-          const catEl = block.querySelector('.sport-category');
-          const hasBlocksOnPage = currentMain.querySelectorAll('.sport-block').length > 0;
+        sportEntries.forEach(entry => {
+          let currentSportBlock = createSportBlockOnPage(currentMain, entry.catEl);
 
-          if (catEl) {
-            catEl.classList.toggle('mt-large', hasBlocksOnPage);
-          }
-          currentMain.appendChild(block);
+          entry.dayGroups.forEach(dg => {
+            currentSportBlock.appendChild(dg);
 
-          // Keep-together rule: if the whole sport block does not fit on the current page
-          // (and the page already has at least one sport block), move the entire sport block
-          // to a new page.
-          if (hasBlocksOnPage && currentPage.scrollHeight > A4_MAX_HEIGHT_PX) {
-            currentPage = buildPageEl(tierClass);
-            currentMain = currentPage.querySelector('.schedule-content');
-            wrapper.appendChild(currentPage);
-            pages.push(currentPage);
-            if (catEl) catEl.classList.remove('mt-large');
-            currentMain.appendChild(block);
-          }
+            const hasOtherContentOnPage =
+              currentMain.querySelectorAll('.sport-block').length > 1 ||
+              currentSportBlock.querySelectorAll('.day-group').length > 1;
+
+            // Keep-together rule at day-group level: if adding this date overflows A4 height,
+            // move the entire day-group to the next page and repeat the sport-category heading.
+            if (hasOtherContentOnPage && currentPage.scrollHeight > A4_MAX_HEIGHT_PX) {
+              if (currentSportBlock.querySelectorAll('.day-group').length === 1) {
+                currentSportBlock.remove();
+              }
+              currentPage = buildPageEl(tierClass);
+              currentMain = currentPage.querySelector('.schedule-content');
+              wrapper.appendChild(currentPage);
+              pages.push(currentPage);
+              currentSportBlock = createSportBlockOnPage(currentMain, entry.catEl);
+              currentSportBlock.appendChild(dg);
+            }
+          });
         });
 
         // Append any checked custom note banners onto the last active page (or a new page if needed)
