@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nelly Mc's Marbella - Sports Coverage (v01.30)</title>
+  <title>Nelly Mc's Marbella - Sports Coverage (v01.31)</title>
   <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
   <link rel="icon" type="image/webp" sizes="32x32" href="assets/images/favicon-32x32.webp">
   <link rel="icon" type="image/webp" sizes="16x16" href="assets/images/favicon-16x16.webp">
@@ -1188,7 +1188,7 @@
           <div class="week-picker-date-wrap" onclick="openWeekDatePicker()"
             title="Pick any date (auto-snaps to Monday of that week)">
             <span id="toolbarWeekDisplay" class="week-picker-display">23/11/2026</span>
-            <input type="date" id="toolbarWeekDate" class="week-picker-input" value="2026-12-14"
+            <input type="date" id="toolbarWeekDate" class="week-picker-input" value="2026-12-21"
               aria-label="Select week start date" />
           </div>
           <button type="button" id="fetchWeekBtn" class="btn btn-primary" onclick="fetchWeekInBrowser()"
@@ -1284,7 +1284,7 @@
           </div>
           <div class="form-field">
             <label for="newDate">Date</label>
-            <input type="date" id="newDate" value="2026-12-14" />
+            <input type="date" id="newDate" value="2026-12-21" />
           </div>
           <div class="form-field">
             <label for="newTime">Madrid Time (11:30–23:59)</label>
@@ -1363,7 +1363,7 @@
             </svg>
           </div>
           <h3>Nelly Mc's Sports Planner — How-To Guide</h3>
-          <span class="version-badge" id="helpModalVersionBadge">v01.30</span>
+          <span class="version-badge" id="helpModalVersionBadge">v01.31</span>
         </div>
         <button type="button" class="close-modal-btn" onclick="closeHelpModal()" aria-label="Close guide">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -1483,13 +1483,13 @@
 
   <!-- Designer Credit (HTML View Only, Excluded from PDF & Print) -->
   <footer class="designer-credit no-export">
-    Created and Designed by Marc Bailey &middot; <span id="footerVersionLabel">v01.30</span>
+    Created and Designed by Marc Bailey &middot; <span id="footerVersionLabel">v01.31</span>
   </footer>
 
   <script>
-    const APP_VERSION = 'v01.30';
+    const APP_VERSION = 'v01.31';
     // Week start date (Monday) used for dynamic export filenames: dd_mmm_yyyy
-    let WEEK_START_DATE = new Date(2026, 11, 14); // 2026-12-14
+    let WEEK_START_DATE = new Date(2026, 11, 21); // 2026-12-21
 
     function getWeekBannerText(dateObj = WEEK_START_DATE) {
       const d = dateObj.getDate();
@@ -1578,303 +1578,39 @@
     }
 
     /**
-     * Weekly schedule JSON data for Monday, December 14, 2026 – Sunday, December 20, 2026
+     * Weekly schedule JSON data for Monday, December 21, 2026 – Sunday, December 27, 2026
      * Local Madrid Time (CET), filtered strictly between 11:30 and 23:59
      */
     const SCHEDULE_DATA = {
       "metadata": {
         "date_range": {
-          "from": "2026-12-14",
-          "to": "2026-12-20"
+          "from": "2026-12-21",
+          "to": "2026-12-27"
         },
         "timezone": "CET/CEST (+01:00)",
         "time_filter": "11:30-23:59",
-        "generated_at": "2026-12-14T22:49:00+01:00"
+        "generated_at": "2026-12-21T13:27:00+01:00"
       },
       "events": [
         {
           "sport": "Football",
           "competition": "Premier League",
           "stage": "2026-27-english-premier-league",
-          "home_team": "Hull City",
-          "away_team": "Tottenham Hotspur",
-          "venue": "The MKM Stadium, Hull",
-          "date": "2026-12-14",
+          "home_team": "Chelsea",
+          "away_team": "Aston Villa",
+          "venue": "Stamford Bridge, London",
+          "date": "2026-12-21",
           "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "EFL Carabao Cup",
-          "stage": "quarterfinals",
-          "home_team": "Manchester City",
-          "away_team": "Bradford City",
-          "venue": "Etihad Stadium, Manchester",
-          "date": "2026-12-15",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "EFL Carabao Cup",
-          "stage": "quarterfinals",
-          "home_team": "Crystal Palace",
-          "away_team": "Sunderland",
-          "venue": "Selhurst Park, London",
-          "date": "2026-12-16",
-          "time_cet": "20:30",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "EFL Carabao Cup",
-          "stage": "quarterfinals",
-          "home_team": "Liverpool",
-          "away_team": "AFC Bournemouth",
-          "venue": "Anfield, Liverpool",
-          "date": "2026-12-16",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "EFL Carabao Cup",
-          "stage": "quarterfinals",
-          "home_team": "Fleetwood Town",
-          "away_team": "Everton",
-          "venue": "Highbury Stadium, Fleetwood",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "Ajax Amsterdam",
-          "away_team": "Getafe",
-          "venue": "Johan Cruijff Arena, Amsterdam",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "AS Monaco",
-          "away_team": "Lincoln Red Imps",
-          "venue": "Stade Louis II, Monaco",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "Atalanta",
-          "away_team": "Mjällby AIF",
-          "venue": "New Balance Arena, Bergamo",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "Borac Banja Luka",
-          "away_team": "Riga FC",
-          "venue": "Gradski Stadion Banja Luka, Banja Luka",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "Braga",
-          "away_team": "Egnatia",
-          "venue": "Estádio Municipal de Braga, Braga",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "CSKA Sofia",
-          "away_team": "FC Thun",
-          "venue": "Balgarska Armia Stadium, Sofia",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "FC Lugano",
-          "away_team": "Sint-Truidense",
-          "venue": "AIL Arena, Lugano",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "FC Midtjylland",
-          "away_team": "Hajduk Split",
-          "venue": "MCH Arena, Herning",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "FC Nordsjælland",
-          "away_team": "KuPS Kuopio",
-          "venue": "Right to Dream Park, Farum",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "FC Twente",
-          "away_team": "Kairat Almaty",
-          "venue": "De Grolsch Veste, Enschede",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "Inter D'Escaldes",
-          "away_team": "AGF",
-          "venue": "Estadi de la FAF d'Encamp, Encamp",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "Jablonec",
-          "away_team": "Iberia 1999",
-          "venue": "Stadion Strelnice, Jablonec",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "KAA Gent",
-          "away_team": "SK Brann",
-          "venue": "Ghelamco Arena, Ghent",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "Kauno Zalgiris",
-          "away_team": "SC Freiburg",
-          "venue": "S. Darius and S. Gireno Stadium, Kaunas",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "Pafos",
-          "away_team": "Heart of Midlothian",
-          "venue": "Alphamega Stadium, Kolossi",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "Panathinaikos",
-          "away_team": "Brighton & Hove Albion",
-          "venue": "Athens Olympic Stadium, Athens",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "Red Star Belgrade",
-          "away_team": "Trabzonspor",
-          "venue": "Rajko Mitic Stadium, Belgrade",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "UEFA Conference League",
-          "stage": "league-phase",
-          "home_team": "Universitatea Craiova",
-          "away_team": "F.C. København",
-          "venue": "Stadionul Ion Oblemenco, Craiova",
-          "date": "2026-12-17",
-          "time_cet": "21:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Rugby Union",
-          "competition": "United Rugby Championship",
-          "stage": "united-rugby-championship",
-          "home_team": "Ulster",
-          "away_team": "Ospreys",
-          "venue": "Affidea Stadium, Belfast",
-          "date": "2026-12-18",
-          "time_cet": "20:45",
-          "status": "not_started"
-        },
-        {
-          "sport": "Rugby Union",
-          "competition": "United Rugby Championship",
-          "stage": "united-rugby-championship",
-          "home_team": "Munster",
-          "away_team": "Scarlets",
-          "venue": "Virgin Media Park, Cork",
-          "date": "2026-12-18",
-          "time_cet": "20:45",
           "status": "not_started"
         },
         {
           "sport": "Football",
           "competition": "Premier League",
           "stage": "2026-27-english-premier-league",
-          "home_team": "Brentford",
-          "away_team": "Newcastle United",
-          "venue": "Gtech Community Stadium, Brentford",
-          "date": "2026-12-19",
+          "home_team": "Aston Villa",
+          "away_team": "Leeds United",
+          "venue": "Villa Park, Birmingham",
+          "date": "2026-12-26",
           "time_cet": "13:30",
           "status": "not_started"
         },
@@ -1882,10 +1618,10 @@
           "sport": "Football",
           "competition": "Premier League",
           "stage": "2026-27-english-premier-league",
-          "home_team": "AFC Bournemouth",
-          "away_team": "Coventry City",
-          "venue": "Vitality Stadium, Bournemouth",
-          "date": "2026-12-19",
+          "home_team": "Everton",
+          "away_team": "Sunderland",
+          "venue": "Hill Dickinson Stadium, Liverpool",
+          "date": "2026-12-26",
           "time_cet": "16:00",
           "status": "not_started"
         },
@@ -1893,10 +1629,10 @@
           "sport": "Football",
           "competition": "Premier League",
           "stage": "2026-27-english-premier-league",
-          "home_team": "Leeds United",
-          "away_team": "Fulham",
-          "venue": "Elland Road, Leeds",
-          "date": "2026-12-19",
+          "home_team": "Fulham",
+          "away_team": "Brighton & Hove Albion",
+          "venue": "Craven Cottage, London",
+          "date": "2026-12-26",
           "time_cet": "16:00",
           "status": "not_started"
         },
@@ -1904,10 +1640,10 @@
           "sport": "Football",
           "competition": "Premier League",
           "stage": "2026-27-english-premier-league",
-          "home_team": "Manchester City",
-          "away_team": "Hull City",
-          "venue": "Etihad Stadium, Manchester",
-          "date": "2026-12-19",
+          "home_team": "Ipswich Town",
+          "away_team": "Brentford",
+          "venue": "Portman Road, Ipswich",
+          "date": "2026-12-26",
           "time_cet": "16:00",
           "status": "not_started"
         },
@@ -1915,21 +1651,98 @@
           "sport": "Football",
           "competition": "Premier League",
           "stage": "2026-27-english-premier-league",
-          "home_team": "Liverpool",
-          "away_team": "Tottenham Hotspur",
-          "venue": "Anfield, Liverpool",
-          "date": "2026-12-19",
+          "home_team": "Tottenham Hotspur",
+          "away_team": "AFC Bournemouth",
+          "venue": "Tottenham Hotspur Stadium, London",
+          "date": "2026-12-26",
+          "time_cet": "16:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "Premier League",
+          "stage": "2026-27-english-premier-league",
+          "home_team": "Hull City",
+          "away_team": "Liverpool",
+          "venue": "The MKM Stadium, Hull",
+          "date": "2026-12-26",
           "time_cet": "18:30",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "Premier League",
+          "stage": "2026-27-english-premier-league",
+          "home_team": "Newcastle United",
+          "away_team": "Manchester City",
+          "venue": "St. James' Park, Newcastle-upon-Tyne",
+          "date": "2026-12-26",
+          "time_cet": "21:00",
           "status": "not_started"
         },
         {
           "sport": "Rugby Union",
           "competition": "United Rugby Championship",
           "stage": "united-rugby-championship",
-          "home_team": "Zebre",
-          "away_team": "Benetton Treviso",
-          "venue": "Stadio Sergio Lanfranchi, Parma",
-          "date": "2026-12-19",
+          "home_team": "Dragons",
+          "away_team": "Cardiff Blues",
+          "venue": "Rodney Parade, Newport",
+          "date": "2026-12-26",
+          "time_cet": "16:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Rugby Union",
+          "competition": "United Rugby Championship",
+          "stage": "united-rugby-championship",
+          "home_team": "Ospreys",
+          "away_team": "Scarlets",
+          "venue": "St Helen's Rugby and Cricket Ground, Swansea",
+          "date": "2026-12-26",
+          "time_cet": "18:30",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "Premier League",
+          "stage": "2026-27-english-premier-league",
+          "home_team": "Coventry City",
+          "away_team": "Chelsea",
+          "venue": "Coventry Building Society Arena, Coventry",
+          "date": "2026-12-27",
+          "time_cet": "15:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "Premier League",
+          "stage": "2026-27-english-premier-league",
+          "home_team": "Manchester United",
+          "away_team": "Nottingham Forest",
+          "venue": "Old Trafford, Manchester",
+          "date": "2026-12-27",
+          "time_cet": "17:30",
+          "status": "not_started"
+        },
+        {
+          "sport": "Football",
+          "competition": "Premier League",
+          "stage": "2026-27-english-premier-league",
+          "home_team": "Crystal Palace",
+          "away_team": "Arsenal",
+          "venue": "Selhurst Park, London",
+          "date": "2026-12-27",
+          "time_cet": "20:00",
+          "status": "not_started"
+        },
+        {
+          "sport": "Rugby Union",
+          "competition": "United Rugby Championship",
+          "stage": "united-rugby-championship",
+          "home_team": "Benetton Treviso",
+          "away_team": "Zebre",
+          "venue": "Stadio Comunale di Monigo, Treviso",
+          "date": "2026-12-27",
           "time_cet": "14:30",
           "status": "not_started"
         },
@@ -1937,21 +1750,10 @@
           "sport": "Rugby Union",
           "competition": "United Rugby Championship",
           "stage": "united-rugby-championship",
-          "home_team": "Stormers",
-          "away_team": "Lions",
-          "venue": "DHL Stadium, Cape Town",
-          "date": "2026-12-19",
-          "time_cet": "15:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Rugby Union",
-          "competition": "United Rugby Championship",
-          "stage": "united-rugby-championship",
-          "home_team": "Cardiff Blues",
-          "away_team": "Dragons",
-          "venue": "Cardiff Arms Park, Cardiff",
-          "date": "2026-12-19",
+          "home_team": "Edinburgh",
+          "away_team": "Glasgow Warriors",
+          "venue": "Scottish Gas Murrayfield, Edinburgh",
+          "date": "2026-12-27",
           "time_cet": "16:00",
           "status": "not_started"
         },
@@ -1959,21 +1761,10 @@
           "sport": "Rugby Union",
           "competition": "United Rugby Championship",
           "stage": "united-rugby-championship",
-          "home_team": "Sharks",
-          "away_team": "Bulls",
-          "venue": "Hollywoodbets Kings Park, Durban",
-          "date": "2026-12-19",
-          "time_cet": "17:30",
-          "status": "not_started"
-        },
-        {
-          "sport": "Rugby Union",
-          "competition": "United Rugby Championship",
-          "stage": "united-rugby-championship",
-          "home_team": "Leinster",
-          "away_team": "Glasgow Warriors",
-          "venue": "Laya Arena, Dublin",
-          "date": "2026-12-19",
+          "home_team": "Ulster",
+          "away_team": "Connacht",
+          "venue": "Affidea Stadium, Belfast",
+          "date": "2026-12-27",
           "time_cet": "18:30",
           "status": "not_started"
         },
@@ -1981,55 +1772,11 @@
           "sport": "Rugby Union",
           "competition": "United Rugby Championship",
           "stage": "united-rugby-championship",
-          "home_team": "Connacht",
-          "away_team": "Edinburgh",
-          "venue": "Dexcom Stadium, Galway",
-          "date": "2026-12-19",
+          "home_team": "Munster",
+          "away_team": "Leinster",
+          "venue": "Thomond Park, Limerick",
+          "date": "2026-12-27",
           "time_cet": "20:45",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "Premier League",
-          "stage": "2026-27-english-premier-league",
-          "home_team": "Brighton & Hove Albion",
-          "away_team": "Ipswich Town",
-          "venue": "American Express Stadium, Falmer",
-          "date": "2026-12-20",
-          "time_cet": "15:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "Premier League",
-          "stage": "2026-27-english-premier-league",
-          "home_team": "Nottingham Forest",
-          "away_team": "Everton",
-          "venue": "The City Ground, Nottingham",
-          "date": "2026-12-20",
-          "time_cet": "15:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "Premier League",
-          "stage": "2026-27-english-premier-league",
-          "home_team": "Sunderland",
-          "away_team": "Crystal Palace",
-          "venue": "Stadium of Light, Sunderland",
-          "date": "2026-12-20",
-          "time_cet": "15:00",
-          "status": "not_started"
-        },
-        {
-          "sport": "Football",
-          "competition": "Premier League",
-          "stage": "2026-27-english-premier-league",
-          "home_team": "Arsenal",
-          "away_team": "Manchester United",
-          "venue": "Emirates Stadium, London",
-          "date": "2026-12-20",
-          "time_cet": "17:30",
           "status": "not_started"
         }
       ],
